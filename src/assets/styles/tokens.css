@@ -1,0 +1,23 @@
+
+/* =========================================
+   UDYVEXA ADMIN DASHBOARD
+   PROFESSIONAL RESPONSIVE CSS
+========================================= */
+
+:root {
+    --navy: #03152F;
+    --navy-light: #123568;
+    --blue: #398FE8;
+    --light-blue: #75D4FF;
+    --white: #FFFFFF;
+    --background: #F4F6FA;
+    --text: #1D2939;
+    --muted: #7B8492;
+    --border: #E6EAF0;
+
+    --collapsed-width: 65px;
+    --expanded-width: 250px;
+    --navbar-height: 70px;
+}
+
+

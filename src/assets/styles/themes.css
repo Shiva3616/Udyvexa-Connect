@@ -1,0 +1,482 @@
+/* LIGHT THEME */
+body.theme-light {
+    --background: #F8FAFC;
+    --border: #E2E8F0;
+}
+
+body.theme-light .sidebar {
+    border-color: rgba(255, 255, 255, 0.66);
+    background:
+        radial-gradient(ellipse at 18% 0%, rgba(255, 255, 255, 0.68), transparent 54%),
+        linear-gradient(150deg, rgba(255, 255, 255, 0.64), rgba(226, 239, 255, 0.48) 58%, rgba(237, 232, 255, 0.4));
+    -webkit-backdrop-filter: blur(24px) saturate(180%);
+    backdrop-filter: blur(24px) saturate(180%);
+    box-shadow: 0 12px 30px rgba(49, 77, 117, 0.14), inset 0 1px 1px rgba(255, 255, 255, 0.96), inset 0 -1px 0 rgba(57, 143, 232, 0.1);
+}
+
+body.theme-light.navbar-compact .sidebar {
+    border-color: rgba(255, 255, 255, 0.5);
+    background:
+        radial-gradient(ellipse at 18% 0%, rgba(255, 255, 255, 0.48), transparent 54%),
+        linear-gradient(150deg, rgba(255, 255, 255, 0.5), rgba(226, 239, 255, 0.36) 58%, rgba(237, 232, 255, 0.32));
+    box-shadow: 0 10px 24px rgba(49, 77, 117, 0.12), inset 0 1px 1px rgba(255, 255, 255, 0.82);
+}
+
+body.theme-light .menu-item,
+body.theme-light .sidebar-footer {
+    color: #334155;
+}
+
+body.theme-light .menu-item:hover,
+body.theme-light .menu-item.active,
+body.theme-light .sidebar-footer:hover {
+    background: linear-gradient(135deg, rgba(255, 255, 255, 0.78), rgba(128, 190, 255, 0.34));
+    border-color: rgba(57, 143, 232, 0.2);
+    color: #03152F;
+    box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.8), 0 5px 13px rgba(57, 143, 232, 0.12);
+}
+
+body.theme-light .menu-item.active {
+    border-left: 3px solid var(--blue);
+}
+
+/* DARK THEME */
+body.theme-dark {
+    --navy: #E8EEF7;
+    --navy-light: #2563EB;
+    --blue: #52A3FF;
+    --white: #101A2E;
+    --background: #0B1220;
+    --text: #E2E8F0;
+    --muted: #94A3B8;
+    --border: #22324B;
+    color-scheme: dark;
+}
+
+body.theme-dark .navbar {
+    border-color: transparent;
+    background: transparent;
+    -webkit-backdrop-filter: none;
+    backdrop-filter: none;
+    box-shadow: none;
+}
+
+body.theme-dark .navbar-brand,
+body.theme-dark .navbar-heading h1,
+body.theme-dark .navbar-right {
+    border-color: rgba(148, 163, 184, 0.34);
+    background:
+        radial-gradient(ellipse at 18% 0%, rgba(148, 163, 184, 0.2), transparent 56%),
+        linear-gradient(130deg, rgba(30, 48, 75, 0.6), rgba(23, 55, 94, 0.42) 55%, rgba(73, 51, 82, 0.3));
+    box-shadow: 0 8px 22px rgba(0, 0, 0, 0.22), inset 0 1px 1px rgba(255, 255, 255, 0.14);
+}
+
+body.theme-dark.navbar-compact .navbar {
+    background: transparent;
+    border-color: transparent;
+    -webkit-backdrop-filter: none;
+    backdrop-filter: none;
+    box-shadow: none;
+}
+
+body.theme-dark.navbar-compact .navbar-brand,
+body.theme-dark.navbar-compact .navbar-heading h1,
+body.theme-dark.navbar-compact .navbar-right {
+    background:
+        radial-gradient(ellipse at 18% 0%, rgba(148, 163, 184, 0.14), transparent 56%),
+        linear-gradient(130deg, rgba(30, 48, 75, 0.36), rgba(23, 55, 94, 0.24) 55%, rgba(73, 51, 82, 0.18));
+    border-color: rgba(148, 163, 184, 0.24);
+    box-shadow: 0 5px 16px rgba(0, 0, 0, 0.12), inset 0 1px 1px rgba(255, 255, 255, 0.1);
+}
+
+body.theme-dark .navbar-brand,
+body.theme-dark.navbar-compact .navbar-brand {
+    border-color: transparent;
+    background: transparent;
+    -webkit-backdrop-filter: none;
+    backdrop-filter: none;
+    box-shadow: none;
+}
+
+body.theme-dark.navbar-compact .brand-logo,
+body.theme-dark .brand-logo {
+    border-color: transparent;
+    background: transparent;
+    box-shadow: none;
+}
+
+body.theme-dark.navbar-compact .notification-btn,
+body.theme-dark.navbar-compact .admin-profile-btn {
+    background: rgba(30, 48, 75, 0.34);
+    border-color: rgba(148, 163, 184, 0.28);
+}
+
+body.theme-dark .brand-text {
+    border-color: rgba(148, 163, 184, 0.34);
+    background:
+        radial-gradient(ellipse at 18% 0%, rgba(148, 163, 184, 0.2), transparent 56%),
+        linear-gradient(130deg, rgba(30, 48, 75, 0.72), rgba(23, 55, 94, 0.52) 55%, rgba(73, 51, 82, 0.38));
+    box-shadow: 0 5px 14px rgba(0, 0, 0, 0.22), inset 0 1px 1px rgba(255, 255, 255, 0.14);
+}
+
+body.theme-dark .brand-text p {
+    color: #83BFFF;
+    text-shadow: 0 1px 5px rgba(82, 163, 255, 0.32);
+}
+
+body.theme-dark .udy {
+    color: #F1F5F9;
+}
+
+body.theme-dark .sidebar {
+    border-color: rgba(148, 163, 184, 0.26);
+    background:
+        radial-gradient(ellipse at 18% 0%, rgba(148, 163, 184, 0.16), transparent 54%),
+        linear-gradient(150deg, rgba(30, 48, 75, 0.78), rgba(7, 13, 25, 0.76) 58%, rgba(23, 55, 94, 0.62));
+    -webkit-backdrop-filter: blur(24px) saturate(175%);
+    backdrop-filter: blur(24px) saturate(175%);
+    box-shadow: 0 12px 30px rgba(0, 0, 0, 0.28), inset 0 1px 1px rgba(255, 255, 255, 0.1);
+}
+
+body.theme-dark.navbar-compact .sidebar {
+    border-color: rgba(148, 163, 184, 0.2);
+    background:
+        radial-gradient(ellipse at 18% 0%, rgba(148, 163, 184, 0.12), transparent 54%),
+        linear-gradient(150deg, rgba(30, 48, 75, 0.62), rgba(7, 13, 25, 0.58) 58%, rgba(23, 55, 94, 0.48));
+    box-shadow: 0 10px 24px rgba(0, 0, 0, 0.2), inset 0 1px 1px rgba(255, 255, 255, 0.08);
+}
+
+body.theme-dark .menu-item,
+body.theme-dark .sidebar-footer {
+    color: #D6E4F6;
+}
+
+body.theme-dark .menu-item:hover,
+body.theme-dark .menu-item.active,
+body.theme-dark .sidebar-footer:hover {
+    background: linear-gradient(135deg, rgba(82, 163, 255, 0.26), rgba(37, 99, 235, 0.14));
+    border-color: rgba(148, 197, 253, 0.24);
+    color: #FFFFFF;
+    box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.12), 0 5px 13px rgba(0, 0, 0, 0.16);
+}
+
+body.theme-dark .admin-profile-btn:hover,
+body.theme-dark .admin-profile-btn:focus-visible,
+body.theme-dark .admin-menu.is-open .admin-profile-btn {
+    background: linear-gradient(135deg, rgba(47, 70, 103, 0.8), rgba(32, 75, 126, 0.52));
+    border-color: rgba(148, 197, 253, 0.46);
+}
+
+body.theme-dark .admin-dropdown-menu,
+body.theme-dark .notification-popover,
+body.theme-dark .dashboard-calendar-popover,
+body.theme-dark .modal-box,
+body.theme-dark .content-section,
+body.theme-dark .dashboard-analytics .content-section,
+body.theme-dark .metric-card,
+body.theme-dark .client-panel,
+body.theme-dark .role-member-card,
+body.theme-dark .project-metric-card,
+body.theme-dark .completed-project-card,
+body.theme-dark .progress-card,
+body.theme-dark .dashboard-date,
+body.theme-dark .clients-table-wrapper,
+body.theme-dark .projects-table-wrapper,
+body.theme-dark .progress-table-wrapper,
+body.theme-dark .completed-emp-table-wrap {
+    background: #101A2E;
+    border-color: #22324B;
+    color: #E2E8F0;
+}
+
+body.theme-dark .analytics-item,
+body.theme-dark .progress-overall-card,
+body.theme-dark .role-stat-card,
+body.theme-dark .settings-profile-card,
+body.theme-dark .profile-upload-panel,
+body.theme-dark .completed-member-box,
+body.theme-dark .notification-item,
+body.theme-dark .change-password-form,
+body.theme-dark .client-detail-field,
+body.theme-dark .client-detail-progress,
+body.theme-dark .client-detail-description p,
+body.theme-dark .overview-assignment-box,
+body.theme-dark .overview-assignment-note,
+body.theme-dark .perf-score-spotlight,
+body.theme-dark .perf-metric-tile,
+body.theme-dark .progress-modal-top,
+body.theme-dark .progress-modal-bars-card,
+body.theme-dark .role-card-meta,
+body.theme-dark .completed-project-desc,
+body.theme-dark .team-members-list,
+body.theme-dark .member-option,
+body.theme-dark .chat-content,
+body.theme-dark .theme-choice-card {
+    background: #152238;
+    border-color: #243652;
+    color: #E2E8F0;
+}
+
+body.theme-dark .clients-ag-grid {
+    --ag-background-color: #101A2E;
+    --ag-foreground-color: #CBD5E1;
+    --ag-header-background-color: #16243B;
+    --ag-header-foreground-color: #CBD5E1;
+    --ag-border-color: #22324B;
+    --ag-row-border-color: #22324B;
+    --ag-row-hover-color: #192942;
+    --ag-selected-row-background-color: #1C3355;
+}
+
+body.theme-dark .transactions-ag-grid {
+    --ag-background-color: #101A2E;
+    --ag-foreground-color: #CBD5E1;
+    --ag-header-background-color: #16243B;
+    --ag-header-foreground-color: #CBD5E1;
+    --ag-border-color: #22324B;
+    --ag-row-border-color: #22324B;
+    --ag-row-hover-color: #192942;
+    --ag-odd-row-background-color: #111E32;
+}
+
+body.theme-dark .assigned-team-modal-status,
+body.theme-dark .assigned-team-dates {
+    background: #152238;
+    border-color: #243652;
+}
+
+body.theme-dark .assigned-team-trigger-icon,
+body.theme-dark .assigned-team-developer {
+    background: #1B355B;
+    border-color: #2A4670;
+    color: #BFDBFE;
+}
+
+body.theme-dark .projects-ag-grid {
+    --ag-background-color: #101A2E;
+    --ag-foreground-color: #CBD5E1;
+    --ag-header-background-color: #16243B;
+    --ag-header-foreground-color: #CBD5E1;
+    --ag-border-color: #22324B;
+    --ag-row-border-color: #22324B;
+    --ag-row-hover-color: #192942;
+    --ag-selected-row-background-color: #1C3355;
+    --ag-odd-row-background-color: #111E32;
+}
+
+body.theme-dark .role-stat-card {
+    border-color: rgba(148, 163, 184, 0.26);
+    background:
+        radial-gradient(ellipse at 16% 0%, rgba(148, 163, 184, 0.18), transparent 58%),
+        linear-gradient(145deg, rgba(30, 48, 75, 0.84), rgba(16, 26, 46, 0.88) 58%, rgba(35, 45, 70, 0.78));
+    box-shadow: 0 10px 24px rgba(0, 0, 0, 0.32), 0 3px 8px rgba(0, 0, 0, 0.18), inset 0 1px 1px rgba(255, 255, 255, 0.12);
+}
+
+body.theme-dark .role-stat-card:hover {
+    box-shadow: 0 16px 32px rgba(0, 0, 0, 0.42), 0 5px 12px rgba(0, 0, 0, 0.24), inset 0 1px 1px rgba(255, 255, 255, 0.16);
+}
+
+body.theme-dark .role-stat-card::before {
+    background: linear-gradient(132deg, rgba(191, 219, 254, 0.2), rgba(191, 219, 254, 0.04) 34%, transparent 62%);
+}
+
+body.theme-dark .role-stat-card::after {
+    background: linear-gradient(90deg, transparent, rgba(191, 219, 254, 0.3), transparent);
+}
+
+body.theme-dark .role-member-card {
+    border-color: rgba(148, 163, 184, 0.26);
+    background:
+        radial-gradient(ellipse at 16% 0%, rgba(148, 163, 184, 0.18), transparent 58%),
+        linear-gradient(145deg, rgba(30, 48, 75, 0.84), rgba(16, 26, 46, 0.88) 58%, rgba(23, 55, 94, 0.72));
+    box-shadow: 0 8px 20px rgba(0, 0, 0, 0.24), inset 0 1px 1px rgba(255, 255, 255, 0.12);
+}
+
+body.theme-dark .role-member-card:not(.is-lead) {
+    border-top-color: #52A3FF;
+}
+
+body.theme-dark .role-member-card.is-lead {
+    border-top-color: #A78BFA;
+}
+
+body.theme-dark .theme-choice-card.is-active {
+    background: #1B3358;
+    border-color: #52A3FF;
+}
+
+body.theme-dark thead,
+body.theme-dark .clients-table-wrapper th,
+body.theme-dark .projects-table-wrapper th {
+    background: #16243B;
+}
+
+body.theme-dark th {
+    color: #CBD5E1;
+}
+
+body.theme-dark td {
+    color: #CBD5E1;
+    border-bottom-color: #22324B;
+}
+
+body.theme-dark tbody tr:hover,
+body.theme-dark .clickable-client:hover,
+body.theme-dark .clickable-project-row:hover {
+    background: #192942;
+}
+
+body.theme-dark .clickable-client.selected-client,
+body.theme-dark .clickable-project-row.selected-project-row,
+body.theme-dark .clickable-project.selected-project,
+body.theme-dark .member-option.is-checked {
+    background: #1C3355;
+}
+
+body.theme-dark .chat-message.sent .chat-content {
+    background: #1B355B;
+}
+
+body.theme-dark .analytics-item strong,
+body.theme-dark .metric-top h2,
+body.theme-dark .role-stat-card strong,
+body.theme-dark .modal-header h2,
+body.theme-dark .settings-profile-info strong {
+    color: #F1F5F9;
+}
+
+body.theme-dark input,
+body.theme-dark select,
+body.theme-dark textarea,
+body.theme-dark .developer-picker-toggle,
+body.theme-dark .password-input-row,
+body.theme-dark .calendar-year-row select,
+body.theme-dark .calendar-month-btn,
+body.theme-dark .calendar-year-nav,
+body.theme-dark .role-filter-btn,
+body.theme-dark .progress-filter-btn,
+body.theme-dark .back-to-projects-btn {
+    background: #0D1627;
+    border-color: #2A3D5C;
+    color: #E2E8F0;
+}
+
+body.theme-dark .modal-close,
+body.theme-dark .cancel-btn {
+    background: #1D2C46;
+    color: #E2E8F0;
+}
+
+body.theme-dark .calendar-month-btn.is-selected,
+body.theme-dark .role-filter-btn.active,
+body.theme-dark .progress-filter-btn.active {
+    background: #2563EB;
+    border-color: #2563EB;
+    color: #FFFFFF;
+}
+
+body.theme-dark .analytics-bar,
+body.theme-dark .client-progress-track,
+body.theme-dark .perf-bar-track,
+body.theme-dark .split-progress-track {
+    background: #243652;
+}
+
+body.theme-dark .role-skill-chip {
+    background: #1E314F;
+    color: #CBE0FF;
+}
+
+body.theme-dark .change-password-toggle-btn,
+body.theme-dark .edit-assign-btn {
+    background: #1B3358;
+    color: #93C5FD;
+    border-color: #52A3FF;
+}
+
+body.theme-dark .admin-dropdown-item:hover {
+    background: rgba(217, 54, 54, 0.18);
+    color: #FCA5A5;
+}
+
+body.theme-dark .notification-btn {
+    background: linear-gradient(145deg, rgba(47, 70, 103, 0.78), rgba(18, 34, 57, 0.82));
+    border-color: #243652;
+    color: #E2E8F0;
+    box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.2), 0 3px 9px rgba(0, 0, 0, 0.24);
+}
+
+body.theme-dark .notification-item {
+    border-bottom-color: #22324B;
+}
+
+body.theme-dark .notification-item.is-unread {
+    background: #162B4A;
+}
+
+body.theme-dark .notification-item:hover {
+    background: #1D3558;
+}
+
+body.theme-dark .notification-item-body span {
+    color: #CBD5E1;
+}
+
+body.theme-dark .settings-profile-trigger:hover {
+    background: #1B3358;
+    border-color: #52A3FF;
+}
+
+body.theme-dark .completed-member-dates {
+    border-top-color: #243652;
+}
+
+body.theme-dark .client-portal-progress-item,
+body.theme-dark .client-portal-project-card {
+    border-color: #243652;
+    background:
+        radial-gradient(ellipse at 10% 0%, rgba(148, 163, 184, 0.15), transparent 58%),
+        linear-gradient(145deg, rgba(30, 48, 75, 0.9), rgba(16, 26, 46, 0.94) 62%, rgba(35, 45, 70, 0.84));
+    color: #E2E8F0;
+    box-shadow: 0 8px 20px rgba(0, 0, 0, 0.25), inset 0 1px 1px rgba(255, 255, 255, 0.08);
+}
+
+body.theme-dark .client-portal-project-card:hover {
+    box-shadow: 0 14px 28px rgba(0, 0, 0, 0.38), inset 0 1px 1px rgba(255, 255, 255, 0.1);
+}
+
+body.theme-dark .client-portal-project-description,
+body.theme-dark .client-portal-project-title p,
+body.theme-dark .client-portal-progress-heading span,
+body.theme-dark .client-portal-project-meta span,
+body.theme-dark .client-portal-contact-details dt {
+    color: #A8B6CA;
+}
+
+body.theme-dark .client-portal-project-title h3,
+body.theme-dark .client-portal-project-meta strong,
+body.theme-dark .client-portal-contact-details dd,
+body.theme-dark .client-portal-amount {
+    color: #E2E8F0 !important;
+}
+
+body.theme-dark .client-portal-demo-notice {
+    border-color: rgba(245, 183, 85, 0.3);
+    background: linear-gradient(120deg, rgba(91, 62, 25, 0.38), rgba(64, 48, 26, 0.28));
+    color: #FCD58A;
+}
+
+body.theme-dark .client-portal-error {
+    color: #FDA29B;
+}
+
+body.theme-dark .client-portal-transaction-table th,
+body.theme-dark .client-portal-transaction-table td {
+    border-bottom-color: #243652;
+}
+
+body.theme-dark .client-portal-transaction-table th {
+    color: #A8B6CA;
+}
+
+

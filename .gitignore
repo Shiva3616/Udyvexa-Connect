@@ -1,0 +1,20 @@
+# Environment variables
+.env
+.env.*
+!.env.example
+
+# Dependencies
+node_modules/
+
+# Production build
+dist/
+
+# Test results
+test-results/
+playwright-report/
+
+# Editor settings
+.vscode/
+
+# macOS
+.DS_Store

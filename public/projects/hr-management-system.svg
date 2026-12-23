@@ -1,0 +1,85 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="590 6 575 268" width="575" height="268" preserveAspectRatio="xMidYMid meet">
+  <defs>
+    <linearGradient id="acc" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#2DD4BF"/>
+      <stop offset="100%" stop-color="#38BDF8"/>
+    </linearGradient>
+    <linearGradient id="accSoft" x1="0%" y1="0%" x2="100%" y2="0%">
+      <stop offset="0%" stop-color="#2DD4BF" stop-opacity="0.32"/>
+      <stop offset="100%" stop-color="#38BDF8" stop-opacity="0.06"/>
+    </linearGradient>
+    <radialGradient id="orb1" cx="50%" cy="50%" r="50%">
+      <stop offset="0%" stop-color="#2DD4BF" stop-opacity="0.38"/>
+      <stop offset="100%" stop-color="#2DD4BF" stop-opacity="0"/>
+    </radialGradient>
+    <radialGradient id="orb2" cx="50%" cy="50%" r="50%">
+      <stop offset="0%" stop-color="#38BDF8" stop-opacity="0.30"/>
+      <stop offset="100%" stop-color="#38BDF8" stop-opacity="0"/>
+    </radialGradient>
+    <filter id="glow" x="-25%" y="-25%" width="150%" height="150%">
+      <feGaussianBlur stdDeviation="4" result="blur"/>
+      <feMerge>
+        <feMergeNode in="blur"/>
+        <feMergeNode in="SourceGraphic"/>
+      </feMerge>
+    </filter>
+    <style>
+      .floatA { animation: floatA 3.6s ease-in-out infinite; transform-box: fill-box; transform-origin: center; }
+      .floatB { animation: floatB 4.2s ease-in-out infinite; transform-box: fill-box; transform-origin: center; }
+      .floatC { animation: floatC 3.1s ease-in-out infinite; transform-box: fill-box; transform-origin: center; }
+      .pulse { animation: pulse 2.2s ease-in-out infinite; transform-box: fill-box; transform-origin: center; }
+      .spin { animation: spin 16s linear infinite; transform-box: fill-box; transform-origin: center; }
+      .spinFast { animation: spin 9s linear infinite reverse; transform-box: fill-box; transform-origin: center; }
+      .barGrow { animation: barGrow 2.6s ease-in-out infinite alternate; transform-box: fill-box; transform-origin: bottom; }
+      .dashFlow { stroke-dasharray: 8 6; animation: dashFlow 2.2s linear infinite; }
+      .orbDrift { animation: orbDrift 7s ease-in-out infinite alternate; }
+      @keyframes floatA { 0%, 100% { transform: translateY(0px); } 50% { transform: translateY(-7px); } }
+      @keyframes floatB { 0%, 100% { transform: translateY(0px); } 50% { transform: translateY(6px); } }
+      @keyframes floatC { 0%, 100% { transform: translateY(0px) scale(1); } 50% { transform: translateY(-5px) scale(1.03); } }
+      @keyframes pulse { 0%, 100% { opacity: 0.72; transform: scale(0.96); } 50% { opacity: 1; transform: scale(1.06); } }
+      @keyframes spin { from { transform: rotate(0deg); } to { transform: rotate(360deg); } }
+      @keyframes barGrow { from { transform: scaleY(0.68); } to { transform: scaleY(1); } }
+      @keyframes dashFlow { to { stroke-dashoffset: -28; } }
+      @keyframes orbDrift { from { transform: translate(0px, 0px); } to { transform: translate(-18px, 12px); } }
+      
+    </style>
+  </defs>
+  <circle class="orbDrift" cx="980" cy="86" r="140" fill="url(#orb1)"/>
+  <circle class="orbDrift" cx="760" cy="210" r="125" fill="url(#orb2)" style="animation-delay:-3s"/>
+  
+    <g transform="translate(640, 28)">
+      <path class="dashFlow" d="M240 62 V108 H92 V132 M240 108 H388 V132 M240 108 V132" fill="none" stroke="#5EEAD4" stroke-width="2.5"/>
+      <g class="floatA" transform="translate(172, 16)">
+        <rect width="136" height="56" rx="14" fill="rgba(4,47,46,0.9)" stroke="#2DD4BF" stroke-width="1.8"/>
+        <circle cx="28" cy="28" r="16" fill="url(#acc)"/>
+        <circle cx="28" cy="24" r="5" fill="#fff"/>
+        <path d="M18 37 Q28 29 38 37" fill="none" stroke="#fff" stroke-width="2.2" stroke-linecap="round"/>
+        <rect x="52" y="19" width="66" height="7" rx="3.5" fill="#fff"/>
+        <rect x="52" y="32" width="46" height="6" rx="3" fill="#5EEAD4"/>
+      </g>
+      <g class="floatB" transform="translate(26, 132)">
+        <rect width="132" height="58" rx="13" fill="rgba(4,47,46,0.88)" stroke="rgba(94,234,212,0.55)" stroke-width="1.4"/>
+        <circle cx="26" cy="29" r="14" fill="#38BDF8"/>
+        <rect x="48" y="19" width="66" height="7" rx="3.5" fill="#fff"/>
+        <rect x="48" y="32" width="48" height="6" rx="3" fill="#BAE6FD"/>
+      </g>
+      <g class="floatC" transform="translate(174, 132)">
+        <rect width="132" height="58" rx="13" fill="rgba(4,47,46,0.88)" stroke="#34D399" stroke-width="1.4"/>
+        <circle cx="26" cy="29" r="14" fill="#34D399"/>
+        <rect x="48" y="19" width="62" height="7" rx="3.5" fill="#fff"/>
+        <rect x="48" y="32" width="42" height="6" rx="3" fill="#A7F3D0"/>
+      </g>
+      <g class="floatA" transform="translate(322, 132)" style="animation-delay:-1.3s">
+        <rect width="132" height="58" rx="13" fill="rgba(4,47,46,0.88)" stroke="#FBBF24" stroke-width="1.4"/>
+        <circle cx="26" cy="29" r="14" fill="#FBBF24"/>
+        <rect x="48" y="19" width="66" height="7" rx="3.5" fill="#fff"/>
+        <rect x="48" y="32" width="46" height="6" rx="3" fill="#FDE68A"/>
+      </g>
+      <g class="pulse" transform="translate(470, 56)">
+        <circle r="32" fill="rgba(4,47,46,0.9)" stroke="rgba(255,255,255,0.14)" stroke-width="6"/>
+        <circle r="32" fill="none" stroke="#2DD4BF" stroke-width="6" stroke-dasharray="168 40" stroke-linecap="round"/>
+        <text x="0" y="5" text-anchor="middle" fill="#fff" font-family="Inter,Arial,sans-serif" font-size="13" font-weight="800">96%</text>
+      </g>
+    </g>
+    
+</svg>

@@ -1,0 +1,773 @@
+/* =========================================
+   REACT ENTERPRISE ENHANCEMENTS
+   Preserves original Udyvexa colors, fonts,
+   spacing, and Default / Light / Dark themes
+========================================= */
+
+/* --- Inline form validation errors --- */
+.field-error {
+    display: block;
+    margin-top: 4px;
+    font-size: 11px;
+    font-weight: 600;
+    color: #dc2626;
+    line-height: 1.35;
+}
+
+.auth-page .field-error {
+    margin-top: 5px;
+    font-size: 11.5px;
+}
+
+.auth-page .input-wrapper.has-error {
+    border-color: #dc2626 !important;
+    box-shadow: 0 0 0 3px rgba(220, 38, 38, 0.12) !important;
+}
+
+.input-invalid {
+    border-color: #dc2626 !important;
+}
+
+.auth-inline-link {
+    display: inline-flex;
+    align-items: center;
+    gap: 6px;
+    background: none;
+    border: none;
+    padding: 0;
+    color: #2878ff;
+    font-size: 12.5px;
+    font-weight: 600;
+    cursor: pointer;
+    text-decoration: none;
+}
+
+.auth-inline-link:hover {
+    text-decoration: underline;
+}
+
+.auth-reset-token-banner {
+    margin-top: 10px;
+    padding: 10px 12px;
+    border-radius: 10px;
+    background: rgba(22, 164, 119, 0.09);
+    border: 1px solid rgba(22, 164, 119, 0.3);
+    font-size: 12px;
+    color: #0e6f50;
+    line-height: 1.45;
+}
+
+.auth-reset-token-banner a {
+    display: inline-block;
+    margin-top: 4px;
+    color: #0b57d0;
+    font-weight: 700;
+    text-decoration: underline;
+}
+
+.auth-card .login-button:disabled {
+    opacity: 0.7;
+    cursor: not-allowed;
+}
+
+/* --- Mobile sidebar toggle & drawer --- */
+.mobile-menu-toggle {
+    display: none;
+    align-items: center;
+    justify-content: center;
+    width: 38px;
+    height: 38px;
+    border: 1px solid var(--border);
+    border-radius: 10px;
+    background: var(--white);
+    color: var(--navy);
+    cursor: pointer;
+    margin-right: 10px;
+    flex-shrink: 0;
+}
+
+.sidebar-backdrop {
+    display: none;
+    position: fixed;
+    inset: var(--navbar-height) 0 0 0;
+    background: rgba(3, 21, 47, 0.45);
+    z-index: 95;
+    backdrop-filter: blur(2px);
+}
+
+@media (max-width: 768px) {
+    .mobile-menu-toggle {
+        display: inline-flex;
+    }
+
+    .sidebar-backdrop.is-open {
+        display: block;
+    }
+
+    .sidebar.is-mobile-open {
+        transform: translateX(0) !important;
+        width: 240px !important;
+        z-index: 105 !important;
+    }
+
+    .sidebar.is-mobile-open .menu-label {
+        opacity: 1 !important;
+        width: auto !important;
+        display: inline-block !important;
+    }
+}
+
+/* --- Role pill inside navbar avatar dropdown --- */
+.admin-dropdown-meta {
+    padding: 8px 12px 6px;
+    border-bottom: 1px solid var(--border);
+    margin-bottom: 4px;
+}
+
+.admin-dropdown-meta strong {
+    display: block;
+    font-size: 12.5px;
+    color: var(--text);
+}
+
+.admin-dropdown-meta small {
+    display: block;
+    font-size: 10.5px;
+    color: var(--muted);
+    text-transform: uppercase;
+    letter-spacing: 0.04em;
+    font-weight: 700;
+    margin-top: 2px;
+}
+
+/* --- Dashboard Recharts + bars dual layout --- */
+.dashboard-analytics-grid {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr) minmax(0, 1.35fr);
+    gap: 14px;
+    align-items: stretch;
+}
+
+.analytics-chart-card {
+    background: var(--white);
+    border: 1px solid var(--border);
+    border-radius: 14px;
+    padding: 14px 16px;
+    box-shadow: 0 4px 16px rgba(15, 23, 42, 0.04);
+    display: flex;
+    flex-direction: column;
+    min-width: 0;
+}
+
+.analytics-chart-header {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    justify-content: space-between;
+    gap: 10px;
+    margin-bottom: 8px;
+}
+
+.analytics-chart-header h3 {
+    font-size: 14px;
+    font-weight: 700;
+    color: var(--navy);
+}
+
+.analytics-chart-body {
+    width: 100%;
+    height: 150px;
+    min-height: 140px;
+}
+
+.analytics-chart-scroll {
+    width: 100%;
+    height: 100%;
+    min-width: 0;
+    overflow-x: auto;
+    overflow-y: hidden;
+    overscroll-behavior-x: contain;
+    scroll-behavior: smooth;
+    scrollbar-width: none;
+    -ms-overflow-style: none;
+}
+
+.analytics-chart-scroll-content {
+    height: 100%;
+    min-width: 100%;
+}
+
+.analytics-chart-scroll:focus-visible {
+    outline: 2px solid var(--blue);
+    outline-offset: -2px;
+}
+
+.analytics-chart-scroll::-webkit-scrollbar {
+    display: none;
+}
+
+.analytics-chart-controls {
+    display: inline-flex;
+    align-items: center;
+    gap: 5px;
+    margin-left: auto;
+    flex-shrink: 0;
+}
+
+.chart-scroll-controls {
+    display: inline-flex;
+    align-items: center;
+    gap: 2px;
+    padding: 2px;
+    border-radius: 8px;
+    background: #eef3fa;
+}
+
+.chart-scroll-btn {
+    width: 25px;
+    height: 25px;
+    border: 0;
+    border-radius: 6px;
+    background: transparent;
+    color: #5b677d;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    cursor: pointer;
+    transition: background-color 0.18s ease, color 0.18s ease, transform 0.18s ease, box-shadow 0.18s ease;
+}
+
+.chart-scroll-btn:hover:not(:disabled) {
+    background: #ffffff;
+    color: var(--navy);
+    transform: translateY(-1px);
+    box-shadow: 0 2px 6px rgba(15, 23, 42, 0.12);
+}
+
+.chart-scroll-btn:active:not(:disabled) {
+    transform: scale(0.94);
+}
+
+.chart-scroll-btn:focus-visible {
+    outline: 2px solid var(--blue);
+    outline-offset: 1px;
+}
+
+.chart-scroll-btn:disabled {
+    opacity: 0.38;
+    cursor: not-allowed;
+}
+
+.chart-mode-toggle {
+    display: inline-flex;
+    background: #eef3fa;
+    padding: 2px;
+    border-radius: 8px;
+    gap: 2px;
+}
+
+.chart-mode-btn {
+    border: none;
+    background: transparent;
+    color: #5b677d;
+    font-size: 10.5px;
+    font-weight: 700;
+    padding: 4px 8px;
+    border-radius: 6px;
+    cursor: pointer;
+    transition: all 0.18s ease;
+}
+
+.chart-mode-btn.is-active {
+    background: #ffffff;
+    color: var(--navy);
+    box-shadow: 0 1px 4px rgba(15, 23, 42, 0.1);
+}
+
+@media (max-width: 980px) {
+    .dashboard-analytics-grid {
+        grid-template-columns: 1fr;
+    }
+}
+
+/* Tighten dashboard analytics grid cleanly on desktop no-scroll view */
+body.dashboard-view-active .dashboard-analytics-grid .content-section,
+body.dashboard-view-active .analytics-chart-card {
+    padding: 12px 14px;
+}
+
+body.dashboard-view-active .analytics-chart-body {
+    flex: 1;
+    height: 128px;
+    min-height: 120px;
+}
+
+/* --- Search / Filter / Sort utility bar --- */
+.search-filter-bar {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: 10px;
+    margin-bottom: 10px;
+}
+
+.search-input-box {
+    position: relative;
+    flex: 1 1 200px;
+    min-width: 180px;
+    max-width: 340px;
+}
+
+.search-input-box svg {
+    position: absolute;
+    left: 11px;
+    top: 50%;
+    transform: translateY(-50%);
+    width: 15px;
+    height: 15px;
+    color: var(--muted);
+    pointer-events: none;
+}
+
+.search-input-box input {
+    width: 100%;
+    height: 34px;
+    padding: 0 12px 0 34px;
+    border: 1px solid var(--border);
+    border-radius: 9px;
+    background: var(--white);
+    color: var(--text);
+    font-size: 12.5px;
+    outline: none;
+    transition: border-color 0.2s ease, box-shadow 0.2s ease;
+}
+
+.search-input-box input:focus {
+    border-color: var(--blue);
+    box-shadow: 0 0 0 3px rgba(57, 143, 232, 0.14);
+}
+
+.toolbar-select {
+    height: 34px;
+    padding: 0 10px;
+    border: 1px solid var(--border);
+    border-radius: 9px;
+    background: var(--white);
+    color: var(--text);
+    font-size: 12px;
+    font-weight: 600;
+    cursor: pointer;
+    outline: none;
+}
+
+.toolbar-actions-group {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    margin-left: auto;
+}
+
+.compact-add-btn {
+    display: inline-flex;
+    align-items: center;
+    gap: 6px;
+    height: 34px;
+    padding: 0 12px;
+    border: none;
+    border-radius: 9px;
+    background: linear-gradient(135deg, #1b69f5, var(--blue));
+    color: #fff;
+    font-size: 12px;
+    font-weight: 700;
+    cursor: pointer;
+    transition: transform 0.15s ease, box-shadow 0.2s ease;
+}
+
+.compact-add-btn:hover {
+    transform: translateY(-1px);
+    box-shadow: 0 6px 14px rgba(57, 143, 232, 0.28);
+}
+
+.compact-add-btn:focus-visible {
+    outline: 2px solid var(--navy);
+    outline-offset: 2px;
+}
+
+.compact-add-btn svg {
+    width: 14px;
+    height: 14px;
+}
+
+/* --- Pagination bar --- */
+.pagination-bar {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 10px;
+    margin-top: 8px;
+    font-size: 11.5px;
+    color: var(--muted);
+}
+
+.pagination-controls {
+    display: inline-flex;
+    align-items: center;
+    gap: 4px;
+}
+
+.page-btn {
+    min-width: 28px;
+    height: 28px;
+    padding: 0 8px;
+    border: 1px solid var(--border);
+    border-radius: 7px;
+    background: var(--white);
+    color: var(--text);
+    font-size: 11.5px;
+    font-weight: 600;
+    cursor: pointer;
+    transition: all 0.15s ease;
+}
+
+.page-btn:hover:not(:disabled) {
+    border-color: var(--blue);
+    color: var(--blue);
+}
+
+.page-btn.is-active {
+    background: var(--navy);
+    border-color: var(--navy);
+    color: #ffffff;
+}
+
+.page-btn:disabled {
+    opacity: 0.45;
+    cursor: not-allowed;
+}
+
+/* --- Modal react visibility & scroll safety --- */
+.modal-overlay.is-open {
+    display: flex;
+    opacity: 1;
+    pointer-events: auto;
+}
+
+/* --- Empty State, Loader, ErrorBoundary, Unauthorized & NotFound --- */
+.empty-state-box {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    gap: 8px;
+    padding: 28px 18px;
+    border: 1px dashed var(--border);
+    border-radius: 12px;
+    text-align: center;
+    color: var(--muted);
+    background: rgba(244, 246, 250, 0.55);
+}
+
+.empty-state-box svg {
+    width: 28px;
+    height: 28px;
+    opacity: 0.7;
+}
+
+.empty-state-box strong {
+    font-size: 13.5px;
+    color: var(--text);
+}
+
+.empty-state-box p {
+    font-size: 12px;
+    max-width: 340px;
+}
+
+.page-loader {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    min-height: 260px;
+    gap: 0;
+    padding: 32px 24px;
+    overflow: hidden;
+    border-radius: 18px;
+    background: #F7F8FA;
+    color: #667085;
+    font-size: 13px;
+    font-weight: 600;
+}
+
+.page-loader.is-fullscreen {
+    width: 100%;
+    min-height: 100vh;
+    border-radius: 0;
+}
+
+.loader-logo-stage {
+    position: relative;
+    display: grid;
+    width: 136px;
+    height: 136px;
+    place-items: center;
+}
+
+.loader-logo-stage::before,
+.loader-logo-stage::after {
+    position: absolute;
+    border: 1px solid transparent;
+    border-radius: 50%;
+    content: "";
+    pointer-events: none;
+}
+
+.loader-logo-stage::before {
+    inset: -3px;
+    border-top-color: #0B1F46;
+    border-left-color: rgba(11, 31, 70, 0.38);
+    animation: udyvexaOrbit 4s linear infinite;
+}
+
+.loader-logo-stage::after {
+    inset: 12px;
+    border-width: 2px;
+    border-right-color: #173E79;
+    border-bottom-color: rgba(23, 62, 121, 0.32);
+    animation: udyvexaOrbit 2.8s linear infinite reverse;
+}
+
+.loader-logo {
+    position: relative;
+    z-index: 2;
+    display: grid;
+    width: 80px;
+    height: 80px;
+    place-items: center;
+    border-radius: 20px;
+    background: #0B1F46;
+    box-shadow: 0 8px 22px rgba(11, 31, 70, 0.2);
+}
+
+.loader-logo img {
+    width: 58px;
+    height: 58px;
+    object-fit: contain;
+    filter: drop-shadow(0 2px 5px rgba(0, 0, 0, 0.22));
+    animation: udyvexaLogoPulse 1.4s ease-in-out infinite;
+}
+
+.loader-logo-ring {
+    position: absolute;
+    z-index: 1;
+    inset: 3px;
+    border: 2px solid rgba(54, 166, 207, 0.2);
+    border-top-color: #58BDE0;
+    border-bottom-color: #2A9DC7;
+    border-left-color: transparent;
+    border-radius: 50%;
+    animation: udyvexaSpin 1.15s linear infinite, udyvexaNavyGlow 1.8s ease-in-out infinite;
+}
+
+.loader-company-name {
+    margin-top: 12px;
+    color: #687386;
+    font-size: 12px;
+    font-weight: 800;
+    letter-spacing: 0.18em;
+    text-align: center;
+}
+
+.loader-label {
+    margin-top: 6px;
+    color: #8A93A2;
+    font-size: 11px;
+    font-weight: 500;
+    text-align: center;
+}
+
+@keyframes udyvexaSpin {
+    to {
+        transform: rotate(360deg);
+    }
+}
+
+@keyframes udyvexaOrbit {
+    to {
+        transform: rotate(360deg);
+    }
+}
+
+@keyframes udyvexaLogoPulse {
+    0%,
+    100% {
+        opacity: 0.82;
+        transform: scale(0.94);
+    }
+
+    50% {
+        opacity: 1;
+        transform: scale(1.04);
+    }
+}
+
+@keyframes udyvexaNavyGlow {
+    0%,
+    100% {
+        box-shadow: 0 0 6px rgba(11, 31, 70, 0.12);
+    }
+
+    50% {
+        box-shadow: 0 0 15px rgba(42, 157, 199, 0.34);
+    }
+}
+
+@media (prefers-reduced-motion: reduce) {
+    .loader-logo-stage::before,
+    .loader-logo-stage::after,
+    .loader-logo-ring,
+    .loader-logo img {
+        animation: none;
+    }
+}
+
+.status-page-wrap {
+    min-height: 70vh;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    padding: 24px;
+}
+
+.status-page-card {
+    max-width: 460px;
+    width: 100%;
+    background: var(--white);
+    border: 1px solid var(--border);
+    border-radius: 18px;
+    padding: 32px 28px;
+    text-align: center;
+    box-shadow: 0 18px 42px rgba(15, 23, 42, 0.08);
+}
+
+.status-page-icon {
+    width: 56px;
+    height: 56px;
+    border-radius: 16px;
+    margin: 0 auto 14px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    background: rgba(57, 143, 232, 0.12);
+    color: var(--blue);
+}
+
+.status-page-icon.is-danger {
+    background: rgba(220, 38, 38, 0.12);
+    color: #dc2626;
+}
+
+.status-page-card h2 {
+    font-size: 20px;
+    color: var(--navy);
+    margin-bottom: 8px;
+}
+
+.status-page-card p {
+    font-size: 13px;
+    color: var(--muted);
+    line-height: 1.55;
+    margin-bottom: 20px;
+}
+
+.status-page-actions {
+    display: flex;
+    gap: 10px;
+    justify-content: center;
+    flex-wrap: wrap;
+}
+
+/* --- Project / Clients no-scroll polish when React toolbar is visible --- */
+body.clients-view-active .clients-toolbar-compact {
+    margin-bottom: 6px;
+}
+
+body.clients-view-active .clients-toolbar-compact .search-input-box input,
+body.clients-view-active .clients-toolbar-compact .toolbar-select,
+body.clients-view-active .clients-toolbar-compact .compact-add-btn {
+    height: 30px;
+    font-size: 11.5px;
+}
+
+/* --- Dark theme support for new React widgets --- */
+body.theme-dark .analytics-chart-card,
+body.theme-dark .status-page-card,
+body.theme-dark .search-input-box input,
+body.theme-dark .toolbar-select,
+body.theme-dark .page-btn,
+body.theme-dark .mobile-menu-toggle {
+    background: #132138;
+    border-color: #243857;
+    color: #e2e8f0;
+}
+
+body.theme-dark .analytics-chart-header h3,
+body.theme-dark .status-page-card h2,
+body.theme-dark .empty-state-box strong {
+    color: #f1f5f9;
+}
+
+body.theme-dark .chart-mode-toggle {
+    background: #0d182b;
+}
+
+body.theme-dark .chart-mode-btn {
+    color: #94a3b8;
+}
+
+body.theme-dark .chart-mode-btn.is-active {
+    background: #1e3150;
+    color: #f8fafc;
+}
+
+body.theme-dark .chart-scroll-controls {
+    background: #0d182b;
+}
+
+body.theme-dark .chart-scroll-btn {
+    color: #94a3b8;
+}
+
+body.theme-dark .chart-scroll-btn:hover:not(:disabled) {
+    background: #1e3150;
+    color: #f8fafc;
+}
+
+body.theme-dark .empty-state-box {
+    background: rgba(19, 33, 56, 0.65);
+    border-color: #2a4063;
+}
+
+body.theme-dark .page-btn.is-active {
+    background: #398fe8;
+    border-color: #398fe8;
+    color: #ffffff;
+}
+
+body.theme-dark .admin-dropdown-meta {
+    border-bottom-color: #243857;
+}
+
+body.theme-dark .admin-dropdown-meta strong {
+    color: #f1f5f9;
+}
+
+@media (prefers-reduced-motion: reduce) {
+    .analytics-chart-scroll {
+        scroll-behavior: auto;
+    }
+
+    .chart-scroll-btn {
+        transition: none;
+    }
+}

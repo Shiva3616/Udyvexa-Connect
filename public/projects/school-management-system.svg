@@ -1,0 +1,76 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="590 6 575 268" width="575" height="268" preserveAspectRatio="xMidYMid meet">
+  <defs>
+    <linearGradient id="acc" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#FBBF24"/>
+      <stop offset="100%" stop-color="#FB7185"/>
+    </linearGradient>
+    <linearGradient id="accSoft" x1="0%" y1="0%" x2="100%" y2="0%">
+      <stop offset="0%" stop-color="#FBBF24" stop-opacity="0.32"/>
+      <stop offset="100%" stop-color="#FB7185" stop-opacity="0.06"/>
+    </linearGradient>
+    <radialGradient id="orb1" cx="50%" cy="50%" r="50%">
+      <stop offset="0%" stop-color="#FBBF24" stop-opacity="0.38"/>
+      <stop offset="100%" stop-color="#FBBF24" stop-opacity="0"/>
+    </radialGradient>
+    <radialGradient id="orb2" cx="50%" cy="50%" r="50%">
+      <stop offset="0%" stop-color="#FB7185" stop-opacity="0.30"/>
+      <stop offset="100%" stop-color="#FB7185" stop-opacity="0"/>
+    </radialGradient>
+    <filter id="glow" x="-25%" y="-25%" width="150%" height="150%">
+      <feGaussianBlur stdDeviation="4" result="blur"/>
+      <feMerge>
+        <feMergeNode in="blur"/>
+        <feMergeNode in="SourceGraphic"/>
+      </feMerge>
+    </filter>
+    <style>
+      .floatA { animation: floatA 3.6s ease-in-out infinite; transform-box: fill-box; transform-origin: center; }
+      .floatB { animation: floatB 4.2s ease-in-out infinite; transform-box: fill-box; transform-origin: center; }
+      .floatC { animation: floatC 3.1s ease-in-out infinite; transform-box: fill-box; transform-origin: center; }
+      .pulse { animation: pulse 2.2s ease-in-out infinite; transform-box: fill-box; transform-origin: center; }
+      .spin { animation: spin 16s linear infinite; transform-box: fill-box; transform-origin: center; }
+      .spinFast { animation: spin 9s linear infinite reverse; transform-box: fill-box; transform-origin: center; }
+      .barGrow { animation: barGrow 2.6s ease-in-out infinite alternate; transform-box: fill-box; transform-origin: bottom; }
+      .dashFlow { stroke-dasharray: 8 6; animation: dashFlow 2.2s linear infinite; }
+      .orbDrift { animation: orbDrift 7s ease-in-out infinite alternate; }
+      @keyframes floatA { 0%, 100% { transform: translateY(0px); } 50% { transform: translateY(-7px); } }
+      @keyframes floatB { 0%, 100% { transform: translateY(0px); } 50% { transform: translateY(6px); } }
+      @keyframes floatC { 0%, 100% { transform: translateY(0px) scale(1); } 50% { transform: translateY(-5px) scale(1.03); } }
+      @keyframes pulse { 0%, 100% { opacity: 0.72; transform: scale(0.96); } 50% { opacity: 1; transform: scale(1.06); } }
+      @keyframes spin { from { transform: rotate(0deg); } to { transform: rotate(360deg); } }
+      @keyframes barGrow { from { transform: scaleY(0.68); } to { transform: scaleY(1); } }
+      @keyframes dashFlow { to { stroke-dashoffset: -28; } }
+      @keyframes orbDrift { from { transform: translate(0px, 0px); } to { transform: translate(-18px, 12px); } }
+      
+    </style>
+  </defs>
+  <circle class="orbDrift" cx="980" cy="86" r="140" fill="url(#orb1)"/>
+  <circle class="orbDrift" cx="760" cy="210" r="125" fill="url(#orb2)" style="animation-delay:-3s"/>
+  
+    <g transform="translate(625, 32)">
+      <rect width="500" height="216" rx="18" fill="rgba(30,20,8,0.82)" stroke="rgba(251,191,36,0.45)" stroke-width="1.5"/>
+      <g transform="translate(38, 42)">
+        <polygon points="88,0 176,46 0,46" fill="url(#acc)"/>
+        <rect x="16" y="46" width="144" height="96" rx="6" fill="#291B0C" stroke="#FBBF24" stroke-width="1.5"/>
+        <circle class="pulse" cx="88" cy="28" r="10" fill="#fff"/>
+        <rect x="74" y="96" width="28" height="46" rx="5" fill="#FBBF24"/>
+        <rect x="34" y="66" width="22" height="24" rx="4" fill="#FDE68A"/>
+        <rect x="120" y="66" width="22" height="24" rx="4" fill="#FDE68A"/>
+        <rect x="34" y="102" width="22" height="22" rx="4" fill="#38BDF8"/>
+        <rect x="120" y="102" width="22" height="22" rx="4" fill="#38BDF8"/>
+      </g>
+      <g transform="translate(248, 36)">
+        <rect width="220" height="144" rx="12" fill="rgba(255,255,255,0.06)"/>
+        <text x="16" y="28" fill="#FDE68A" font-family="Inter,Arial,sans-serif" font-size="11" font-weight="700">CLASS TIMETABLE</text>
+        <rect x="16" y="44" width="56" height="24" rx="6" fill="#FBBF24"/>
+        <rect x="82" y="44" width="56" height="24" rx="6" fill="rgba(255,255,255,0.14)"/>
+        <rect x="148" y="44" width="56" height="24" rx="6" fill="#FB7185"/>
+        <rect x="16" y="76" width="56" height="24" rx="6" fill="rgba(255,255,255,0.14)"/>
+        <rect class="floatC" x="82" y="76" width="56" height="24" rx="6" fill="#34D399"/>
+        <rect x="148" y="76" width="56" height="24" rx="6" fill="rgba(255,255,255,0.14)"/>
+        <rect x="16" y="108" width="188" height="22" rx="6" fill="rgba(251,191,36,0.18)"/>
+        <text x="110" y="123" text-anchor="middle" fill="#fff" font-family="Inter,Arial,sans-serif" font-size="10.5" font-weight="800">GRADE AVERAGE: A+</text>
+      </g>
+    </g>
+    
+</svg>
