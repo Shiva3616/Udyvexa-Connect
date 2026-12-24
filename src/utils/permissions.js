@@ -60,6 +60,18 @@ export function getNavItemsForRole(userRole) {
     ];
   }
 
+  if (userRole === ROLES.ADMIN) {
+    return [
+      { path: '/dashboard', label: 'Dashboard', icon: 'LayoutDashboard' },
+      { path: '/clients', label: 'Clients', icon: 'Users' },
+      { path: '/projects', label: 'Projects', icon: 'FolderKanban' },
+      { path: '/roles', label: 'Roles', icon: 'UserCog' },
+      { path: '/progress', label: 'Progress', icon: 'ChartNoAxesCombined' },
+      { path: '/completed', label: 'Completed', icon: 'CheckCircle' },
+      { path: '/transactions', label: 'Transactions', icon: 'ReceiptText' },
+    ];
+  }
+
   const all = [
     { path: '/dashboard', label: 'Dashboard', icon: 'LayoutDashboard' },
     { path: '/clients', label: 'Clients', icon: 'Users' },
