@@ -2758,8 +2758,11 @@
     transform: none;
 }
 
-.auth-page .brand-emblem-trace,
 .auth-page .brand-lockup-sweep::after {
     display: none;
+}
+
+.auth-page .brand-emblem-trace {
+    display: block;
 }
 
