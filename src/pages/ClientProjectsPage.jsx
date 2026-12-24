@@ -1,5 +1,4 @@
 import { useState } from 'react';
-import { motion } from 'framer-motion';
 import { CalendarDays, FolderKanban } from 'lucide-react';
 import { EmptyState } from '@/components/common/EmptyState';
 import { Modal } from '@/components/common/Modal';
@@ -44,14 +43,14 @@ export default function ClientProjectsPage() {
               description="Projects linked to your client profile will appear here."
             />
           ) : (
-            projects.map((project, index) => {
+            projects.map((project) => {
               const progress = Math.max(0, Math.min(100, Number(project.progress) || 0));
               const status =
                 String(project.status || '').toLowerCase().includes('complete') || progress >= 100
                   ? 'Completed'
                   : project.status;
               return (
-                <motion.article
+                <article
                   key={project.id}
                   className="client-portal-project-card"
                   role="button"
@@ -64,9 +63,6 @@ export default function ClientProjectsPage() {
                       setSelectedProject(project);
                     }
                   }}
-                  initial={{ opacity: 0, y: 12 }}
-                  animate={{ opacity: 1, y: 0 }}
-                  transition={{ duration: 0.28, delay: index * 0.06 }}
                 >
                   <div className="client-portal-project-header">
                     <div className="client-portal-project-title">
@@ -98,14 +94,12 @@ export default function ClientProjectsPage() {
                     aria-valuemax={100}
                     aria-valuenow={progress}
                   >
-                    <motion.div
+                    <div
                       className="client-progress-fill"
-                      initial={{ width: 0 }}
-                      animate={{ width: `${progress}%` }}
-                      transition={{ duration: 0.7, delay: index * 0.06 }}
+                      style={{ width: `${progress}%` }}
                     />
                   </div>
-                </motion.article>
+                </article>
               );
             })
           )}

@@ -2737,3 +2737,29 @@
     }
 }
 
+/* Keep the login screen stable in Chromium while its layered gradients and
+   translucent panels are composited. These effects can flash white during
+   repeated full viewport repaints. */
+.auth-page *,
+.auth-page *::before,
+.auth-page *::after {
+    animation: none !important;
+}
+
+.auth-page .brand-ambient-enter,
+.auth-page .brand-lockup-enter {
+    opacity: 1;
+    transform: none;
+}
+
+.auth-page .brand-emblem-reveal,
+.auth-page .brand-wordmark-reveal {
+    clip-path: inset(0);
+    transform: none;
+}
+
+.auth-page .brand-emblem-trace,
+.auth-page .brand-lockup-sweep::after {
+    display: none;
+}
+

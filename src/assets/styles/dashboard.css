@@ -6873,8 +6873,9 @@ body.dashboard-view-active .client-portal-page .showcase-slide-img {
         radial-gradient(ellipse at 10% 0%, rgba(255, 255, 255, 0.94), transparent 58%),
         linear-gradient(145deg, rgba(255, 255, 255, 0.96), rgba(232, 243, 255, 0.82) 62%, rgba(243, 239, 255, 0.75));
     box-shadow: 0 8px 20px rgba(49, 77, 117, 0.1), inset 0 1px 1px rgba(255, 255, 255, 0.96);
-    transition: transform 0.22s ease, box-shadow 0.22s ease;
+    transition: none;
     cursor: pointer;
+    backface-visibility: hidden;
 }
 
 .client-portal-project-card:focus-visible {
@@ -6883,8 +6884,7 @@ body.dashboard-view-active .client-portal-page .showcase-slide-img {
 }
 
 .client-portal-project-card:hover {
-    transform: translateY(-3px);
-    box-shadow: 0 14px 28px rgba(49, 77, 117, 0.17), inset 0 1px 1px rgba(255, 255, 255, 0.98);
+    border-color: rgba(57, 143, 232, 0.28);
 }
 
 .client-portal-project-title {
@@ -6956,6 +6956,11 @@ body.dashboard-view-active .client-portal-page .showcase-slide-img {
     max-width: 760px;
     max-height: calc(100vh - 40px);
     max-height: calc(100dvh - 40px);
+    animation: none !important;
+}
+
+#clientProjects.active-page {
+    animation: none;
 }
 
 .client-project-info-grid {
