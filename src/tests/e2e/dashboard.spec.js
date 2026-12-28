@@ -47,15 +47,22 @@ test.describe('Dashboard & Core Modules E2E', () => {
     await expect(page).toHaveURL(/\/login$/);
   });
 
-  test('opens the mobile sidebar and closes it after navigation', async ({ page }) => {
-    await page.setViewportSize({ width: 390, height: 844 });
+  test('keeps the sidebar and navigation aligned on tablet and phone widths', async ({ page }) => {
     const sidebar = page.locator('#sidebar');
 
-    await page.getByRole('button', { name: 'Toggle navigation menu' }).click();
-    await expect(sidebar).toHaveClass(/is-mobile-open/);
-    await page.getByRole('link', { name: /^roles$/i }).click();
+    for (const [width, height, destination] of [
+      [820, 900, 'roles'],
+      [390, 844, 'projects'],
+    ]) {
+      await page.setViewportSize({ width, height });
+      await page.getByRole('button', { name: 'Toggle navigation menu' }).click();
+      await expect(sidebar).toHaveClass(/is-mobile-open/);
+      await page.getByRole('link', { name: new RegExp(`^${destination}$`, 'i') }).click();
 
-    await expect(page.locator('#navbarPageTitle')).toHaveText('Roles');
-    await expect(sidebar).not.toHaveClass(/is-mobile-open/);
+      await expect(page.locator('#navbarPageTitle')).toHaveText(
+        destination[0].toUpperCase() + destination.slice(1)
+      );
+      await expect(sidebar).not.toHaveClass(/is-mobile-open/);
+    }
   });
 });

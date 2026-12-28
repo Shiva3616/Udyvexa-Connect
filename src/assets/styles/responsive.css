@@ -17,7 +17,11 @@
     }
 }
 
-@media (max-width: 768px) {
+@media (max-width: 900px) {
+    .mobile-menu-toggle {
+        display: inline-flex;
+    }
+
     .navbar {
         display: grid;
         grid-template-columns: auto minmax(0, 1fr) auto;
