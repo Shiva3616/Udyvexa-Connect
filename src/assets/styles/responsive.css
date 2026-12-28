@@ -1,0 +1,301 @@
+/* Shared layout refinements for tablet and mobile screens. */
+
+@media (max-width: 1024px) {
+    .main-content {
+        padding: 22px 18px;
+    }
+
+    .content-section {
+        min-width: 0;
+    }
+
+    .projects-table-wrapper,
+    .clients-table-wrapper,
+    .transaction-table-wrapper {
+        max-height: min(48dvh, 380px);
+        overscroll-behavior: contain;
+    }
+}
+
+@media (max-width: 768px) {
+    .navbar {
+        display: grid;
+        grid-template-columns: auto minmax(0, 1fr) auto;
+        gap: 8px;
+        padding-inline: 8px;
+    }
+
+    .navbar-brand {
+        left: 0;
+        width: 42px;
+        min-width: 42px;
+        padding: 0;
+    }
+
+    .navbar-heading {
+        min-width: 0;
+        padding-left: 0;
+        gap: 0;
+    }
+
+    .navbar-heading h1 {
+        max-width: min(34vw, 190px);
+        overflow: hidden;
+        text-overflow: ellipsis;
+        white-space: nowrap;
+    }
+
+    .navbar-right {
+        flex-shrink: 0;
+        gap: 4px;
+        padding: 3px 4px;
+    }
+
+    .main-content,
+    body.interface-expanded .main-content {
+        width: 100%;
+        min-width: 0;
+        margin-left: 0;
+        padding: 18px 14px 24px;
+    }
+
+    .sidebar,
+    body.interface-expanded .sidebar {
+        top: calc(var(--navbar-height) + 8px);
+        left: 8px;
+        width: min(280px, calc(100vw - 48px)) !important;
+        height: calc(100vh - var(--navbar-height) - 16px);
+        height: calc(100dvh - var(--navbar-height) - 16px);
+        overflow-x: hidden;
+        overflow-y: auto;
+        overscroll-behavior: contain;
+        transform: translateX(calc(-100% - 16px));
+        border-radius: 18px;
+        padding: 12px 10px;
+        z-index: 105 !important;
+        transition: transform 0.25s ease;
+        scrollbar-width: thin;
+    }
+
+    .sidebar.is-mobile-open {
+        width: min(280px, calc(100vw - 48px)) !important;
+        transform: translateX(0) !important;
+    }
+
+    .sidebar.is-mobile-open .menu-label {
+        display: inline-block !important;
+        width: auto !important;
+        opacity: 1 !important;
+        transform: none;
+    }
+
+    .sidebar-menu {
+        gap: 6px;
+    }
+
+    .menu-item,
+    .sidebar-footer {
+        min-height: 44px;
+    }
+
+    .sidebar-backdrop.is-open {
+        position: fixed;
+        inset: 0;
+    }
+
+    .projects-table-wrapper,
+    .clients-table-wrapper,
+    .transaction-table-wrapper,
+    .progress-table-wrapper,
+    .table-wrapper {
+        max-width: 100%;
+        min-width: 0;
+        overflow-x: auto;
+        overflow-y: auto;
+        overscroll-behavior-x: contain;
+        -webkit-overflow-scrolling: touch;
+    }
+
+    .projects-ag-grid,
+    .clients-ag-grid,
+    .transactions-ag-grid {
+        min-width: 0;
+    }
+
+    .projects-ag-grid .ag-root-wrapper,
+    .transactions-ag-grid .ag-root-wrapper {
+        min-width: 680px;
+    }
+
+    .clients-ag-grid .ag-root-wrapper {
+        min-width: 760px;
+    }
+
+    .dashboard-header,
+    .section-heading {
+        flex-wrap: wrap;
+        gap: 12px;
+    }
+
+    .section-heading {
+        align-items: flex-start;
+    }
+
+    .dashboard-header > :first-child,
+    .section-heading > :first-child {
+        min-width: 0;
+    }
+
+    .dashboard-date-filter {
+        align-self: flex-start;
+    }
+
+    .search-filter-bar {
+        width: 100%;
+        align-items: stretch;
+    }
+
+    .search-input-box {
+        flex: 1 1 100%;
+        min-width: 0;
+        max-width: none;
+    }
+
+    .toolbar-select {
+        flex: 1 1 130px;
+        min-width: 0;
+    }
+
+    .toolbar-actions-group {
+        flex-wrap: wrap;
+        margin-left: 0;
+    }
+
+    .project-heading-actions {
+        width: 100%;
+        flex-wrap: wrap;
+        justify-content: flex-start;
+        align-items: center;
+    }
+
+    .roles-filter-bar,
+    .progress-filter-pills {
+        flex-wrap: wrap;
+        justify-content: flex-start;
+    }
+
+    .modal-overlay {
+        padding: max(12px, env(safe-area-inset-top)) 12px max(12px, env(safe-area-inset-bottom));
+    }
+
+    .modal-box {
+        max-height: calc(100dvh - 24px);
+        overflow-x: hidden;
+        overflow-y: auto;
+        padding: clamp(16px, 3.5vw, 24px);
+    }
+}
+
+@media (max-width: 480px) {
+    .navbar {
+        gap: 5px;
+        padding-inline: 6px;
+    }
+
+    .navbar-brand,
+    .brand-logo {
+        width: 36px;
+        min-width: 36px;
+        height: 38px;
+    }
+
+    .navbar-brand {
+        padding: 0;
+    }
+
+    .navbar-heading .mobile-menu-toggle {
+        width: 36px;
+        height: 36px;
+        margin-right: 6px;
+    }
+
+    .navbar-heading h1 {
+        max-width: clamp(64px, 25vw, 112px);
+        min-height: 34px;
+        padding: 4px 8px;
+        font-size: 13px;
+    }
+
+    .navbar-right {
+        gap: 2px;
+        padding: 2px;
+    }
+
+    .notification-btn {
+        width: 34px;
+        height: 34px;
+    }
+
+    .admin-avatar {
+        width: 32px;
+        height: 32px;
+    }
+
+    .main-content,
+    body.interface-expanded .main-content {
+        padding: 14px 10px 20px;
+    }
+
+    .content-section {
+        padding: 14px;
+        border-radius: 14px;
+    }
+
+    .dashboard-header h2 {
+        font-size: clamp(19px, 5vw, 22px);
+    }
+
+    .section-heading h2,
+    .section-heading h3 {
+        font-size: 16px;
+    }
+
+    .section-heading {
+        flex-direction: column;
+        align-items: stretch;
+        justify-content: flex-start;
+        margin-bottom: 16px;
+    }
+
+    .section-heading > :first-child {
+        width: 100%;
+    }
+
+    .project-heading-actions {
+        justify-content: space-between;
+    }
+
+    .dashboard-date-filter,
+    .dashboard-date {
+        width: 100%;
+    }
+
+    .dashboard-date {
+        justify-content: space-between;
+    }
+
+    .dashboard-actions {
+        width: 100%;
+        flex-wrap: wrap;
+        align-items: stretch;
+        gap: 8px;
+    }
+
+    .dashboard-actions > * {
+        max-width: 100%;
+    }
+
+    .completed-card {
+        padding: 24px 16px;
+    }
+}

@@ -6,6 +6,7 @@ import './assets/styles/dashboard.css';
 import './assets/styles/themes.css';
 import './assets/styles/login.css';
 import './assets/styles/enhancements.css';
+import './assets/styles/responsive.css';
 import App from './App';
 
 createRoot(document.getElementById('root')).render(

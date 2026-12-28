@@ -3,7 +3,6 @@ import { expect, test } from '@playwright/test';
 test.describe('Dashboard & Core Modules E2E', () => {
   test.beforeEach(async ({ page }) => {
     await page.goto('/login');
-    await page.getByRole('radio', { name: /admin/i }).click();
     await page.getByLabel(/email address/i).fill('admin@udyvexa.com');
     await page.getByLabel(/^password$/i).fill('DemoPass1');
     await page.getByRole('button', { name: /sign in to dashboard/i }).click();
@@ -46,5 +45,17 @@ test.describe('Dashboard & Core Modules E2E', () => {
     await expect(page.locator('body')).toHaveClass(/theme-dark/);
     await page.locator('#settingsLogoutBtn').click();
     await expect(page).toHaveURL(/\/login$/);
+  });
+
+  test('opens the mobile sidebar and closes it after navigation', async ({ page }) => {
+    await page.setViewportSize({ width: 390, height: 844 });
+    const sidebar = page.locator('#sidebar');
+
+    await page.getByRole('button', { name: 'Toggle navigation menu' }).click();
+    await expect(sidebar).toHaveClass(/is-mobile-open/);
+    await page.getByRole('link', { name: /^roles$/i }).click();
+
+    await expect(page.locator('#navbarPageTitle')).toHaveText('Roles');
+    await expect(sidebar).not.toHaveClass(/is-mobile-open/);
   });
 });

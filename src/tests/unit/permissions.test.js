@@ -8,8 +8,15 @@ describe('permissions matrix', () => {
     expect(canAccessRoute(ROLES.ADMIN, '/transactions')).toBe(true);
     expect(canPerform(ROLES.ADMIN, 'ASSIGN_PROJECT')).toBe(true);
     expect(canPerform(ROLES.ADMIN, 'ADD_ROLE_MEMBER')).toBe(true);
-    expect(getNavItemsForRole(ROLES.ADMIN)).toHaveLength(7);
-    expect(getNavItemsForRole(ROLES.ADMIN).map((item) => item.path)).toContain('/transactions');
+    expect(getNavItemsForRole(ROLES.ADMIN).map((item) => item.path)).toEqual([
+      '/dashboard',
+      '/clients',
+      '/projects',
+      '/roles',
+      '/progress',
+      '/completed',
+      '/transactions',
+    ]);
   });
 
   it('shows client portal routes while restricting internal tools and approvals', () => {
@@ -25,6 +32,7 @@ describe('permissions matrix', () => {
       '/projects',
       '/clients',
       '/transactions',
+      '/payments',
     ]);
   });
 

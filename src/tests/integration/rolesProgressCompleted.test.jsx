@@ -15,7 +15,7 @@ describe('Roles, Progress, Completed, and Settings', () => {
     expect(screen.getByRole('link', { name: /transactions/i })).toHaveClass('active');
     expect(screen.getByText('Sample data only.')).toBeInTheDocument();
     await screen.findByRole('button', { name: 'DEMO-PR006-02' });
-    expect(document.querySelectorAll('#adminTransactions .transactions-ag-grid .ag-row')).toHaveLength(12);
+    expect(document.querySelectorAll('#adminTransactions .transactions-ag-grid .ag-row')).toHaveLength(16);
     const transactionGrid = document.querySelector('#adminTransactions .transactions-ag-grid');
     expect(transactionGrid).toHaveTextContent('DEMO-PR001-01');
     expect(transactionGrid).toHaveTextContent('DEMO-PR006-02');

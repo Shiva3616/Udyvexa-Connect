@@ -8,7 +8,7 @@ test.describe('Authentication & RBAC E2E', () => {
     await page.getByLabel(/username/i).fill('Ravi Kumar');
     await page.getByLabel(/email address/i).fill('ravi@udyvexa-test.com');
     await page.getByLabel(/^password$/i).fill('SecurePass1');
-    await page.getByLabel(/confirm password/i).fill('SecurePass1');
+    await page.getByRole('textbox', { name: /confirm password/i }).fill('SecurePass1');
     await page.getByLabel(/phone number/i).fill('+91 99001 12233');
     await page.getByRole('button', { name: /register account/i }).click();
 
@@ -28,7 +28,7 @@ test.describe('Authentication & RBAC E2E', () => {
     await page.getByLabel(/email address/i).fill('customer@acme.com');
     await page.getByLabel(/^password$/i).fill('DemoPass1');
     await page.getByRole('button', { name: /sign in to dashboard/i }).click();
-    await expect(page).toHaveURL(/\/dashboard$/);
+    await expect(page).toHaveURL(/\/projects$/);
 
     await page.goto('/roles');
     await expect(page).toHaveURL(/\/unauthorized$/);

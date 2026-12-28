@@ -126,7 +126,7 @@ describe('Client portal', () => {
     renderWithProviders(<AppRoutes />, { route: '/clients', store: createAppStore() });
 
     expect(await screen.findByRole('heading', { name: 'Contact Your Team' })).toBeInTheDocument();
-    expect(screen.getByText('Chat — Rahul Kumar')).toBeInTheDocument();
+    expect(screen.getByText('Chat — Udyvexa Team')).toBeInTheDocument();
     expect(screen.queryByText('Chat — Priya Sharma')).not.toBeInTheDocument();
 
     await user.type(screen.getByPlaceholderText(/type a message/i), 'Please share a project update');
@@ -142,7 +142,7 @@ describe('Client portal', () => {
       store: createAppStore(),
     });
 
-    expect(await screen.findByText('Chat — Priya Sharma')).toBeInTheDocument();
+    expect(await screen.findByText('Chat — Udyvexa Team')).toBeInTheDocument();
     await user.type(screen.getByPlaceholderText(/type a message/i), 'Client question');
     await user.click(screen.getByRole('button', { name: /send message/i }));
     expect(await screen.findByText('Client question')).toBeInTheDocument();
