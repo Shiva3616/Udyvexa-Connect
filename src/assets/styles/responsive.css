@@ -15,9 +15,205 @@
         max-height: min(48dvh, 380px);
         overscroll-behavior: contain;
     }
+
+    .transaction-table-wrapper {
+        overflow-x: auto;
+    }
+
+    .transactions-ag-grid {
+        min-width: 64rem;
+    }
 }
 
-@media (max-width: 900px) {
+/* The transaction directory can exceed the available vertical space on
+   zoomed or short desktop viewports even when its columns fit horizontally. */
+@media (max-width: 1400px), (max-height: 800px) {
+    body.admin-transactions-view-active {
+        height: auto;
+        min-height: 100vh;
+        min-height: 100dvh;
+        overflow-x: hidden;
+        overflow-y: auto;
+    }
+
+    body.admin-transactions-view-active .main-content {
+        height: auto;
+        min-height: calc(100vh - var(--navbar-height));
+        min-height: calc(100dvh - var(--navbar-height));
+        overflow: visible;
+    }
+
+    body.admin-transactions-view-active #adminTransactions.active-page {
+        flex: none;
+        min-height: 0;
+        overflow: visible;
+    }
+
+    body.admin-transactions-view-active #adminTransactions .transaction-table-wrapper {
+        flex: none;
+        min-height: auto;
+        max-height: none;
+        overflow-x: auto;
+        overflow-y: visible;
+    }
+}
+
+/* Browser zoom lowers the effective CSS viewport. Reflow long dashboard
+   pages before their desktop-only, fixed-height layouts become cramped. */
+@media (max-width: 1200px) {
+    body.dashboard-view-active,
+    body.projects-view-active,
+    body.clients-view-active,
+    body.admin-transactions-view-active,
+    body.client-contacts-view-active,
+    body.payments-view-active,
+    body.client-transactions-view-active {
+        height: auto;
+        min-height: 100vh;
+        min-height: 100dvh;
+        overflow-x: hidden;
+        overflow-y: auto;
+    }
+
+    body.dashboard-view-active .main-content,
+    body.projects-view-active .main-content,
+    body.clients-view-active .main-content,
+    body.admin-transactions-view-active .main-content,
+    body.client-contacts-view-active .main-content,
+    body.payments-view-active .main-content,
+    body.client-transactions-view-active .main-content {
+        height: auto;
+        min-height: calc(100vh - var(--navbar-height));
+        min-height: calc(100dvh - var(--navbar-height));
+        overflow: visible;
+    }
+
+    body.dashboard-view-active #dashboard.active-page,
+    body.projects-view-active #projects.active-page,
+    body.clients-view-active #clients.active-page,
+    body.admin-transactions-view-active #adminTransactions.active-page,
+    body.client-contacts-view-active #clientContacts.active-page,
+    body.payments-view-active #clientTransactions.active-page,
+    body.client-transactions-view-active #clientTransactions.active-page {
+        flex: none;
+        min-height: 0;
+        overflow: visible;
+    }
+
+    body.dashboard-view-active .project-showcase-banner {
+        flex: none;
+        height: clamp(205px, 25vh, 265px);
+        max-height: none;
+    }
+
+    body.dashboard-view-active .dashboard-analytics-grid {
+        flex: none;
+        min-height: 300px;
+        grid-template-columns: minmax(0, 1fr);
+    }
+
+    body.projects-view-active #projects .project-bottom-grid,
+    body.clients-view-active #clients .client-bottom-grid {
+        flex: none;
+        min-height: auto;
+        grid-template-columns: minmax(0, 1fr);
+    }
+
+    body.projects-view-active #projects .client-panel,
+    body.clients-view-active #clients .client-panel {
+        min-height: auto;
+        overflow: visible;
+    }
+
+    body.clients-view-active #clients #clientProjectsBody,
+    body.clients-view-active #clients .client-project-details {
+        flex: none;
+        min-height: auto;
+        overflow: visible;
+    }
+
+    body.clients-view-active #clients #chatMessages {
+        flex: none;
+        min-height: 12rem;
+        max-height: min(45dvh, 24rem);
+        overflow-y: auto;
+    }
+
+    body.projects-view-active #projects #projectOverviewBody,
+    body.projects-view-active #projects .assign-project-form {
+        flex: none;
+        min-height: auto;
+        overflow: visible;
+    }
+
+    body.projects-view-active #projects .project-overview-details {
+        height: auto;
+        min-height: auto;
+        justify-content: flex-start;
+    }
+
+    body.client-contacts-view-active .main-content > #clientContacts {
+        flex: none;
+        min-height: 0;
+        overflow: visible;
+    }
+
+    body.client-contacts-view-active #clientContacts .client-portal-contact-grid {
+        flex: none;
+        min-height: 0;
+        grid-template-columns: minmax(0, 1fr);
+    }
+
+    body.client-contacts-view-active #clientContacts .client-portal-contact-card {
+        height: auto;
+        min-height: 0;
+        overflow: visible;
+    }
+
+    body.client-contacts-view-active #clientContacts .client-portal-chat-card,
+    body.client-contacts-view-active #clientContacts .client-chat-panel {
+        height: auto;
+        min-height: 0;
+    }
+
+    body.admin-transactions-view-active #adminTransactions .transaction-table-wrapper,
+    body.client-transactions-view-active #clientTransactions .client-portal-transaction-table-wrap {
+        flex: none;
+        min-height: auto;
+        max-height: none;
+        overflow-x: auto;
+        overflow-y: visible;
+    }
+
+    body.client-transactions-view-active #clientTransactions .client-portal-transactions-panel {
+        flex: none;
+        min-height: auto;
+        overflow: visible;
+    }
+
+    .transaction-table-wrapper {
+        max-height: none;
+        overflow-x: auto;
+        overflow-y: visible;
+    }
+
+    .transactions-ag-grid {
+        min-width: 64rem;
+    }
+
+    .roles-summary-grid,
+    .progress-kpi-grid,
+    .completed-summary-grid,
+    .completed-metrics-grid {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+    }
+
+    .roles-cards-grid {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+    }
+}
+
+@media (max-width: 1100px) {
     .mobile-menu-toggle {
         display: inline-flex;
     }
@@ -34,6 +230,23 @@
         width: 42px;
         min-width: 42px;
         padding: 0;
+    }
+
+    .navbar-brand .brand-text {
+        display: none;
+    }
+
+    body.interface-expanded .navbar-brand .brand-text {
+        display: flex;
+        width: 178px;
+        padding: 4px 11px;
+        opacity: 1;
+        transform: translateX(0);
+    }
+
+    body.navbar-compact.interface-expanded .navbar-brand .brand-text {
+        width: 170px;
+        height: 36px;
     }
 
     .navbar-heading {
@@ -103,6 +316,7 @@
     }
 
     .sidebar-backdrop.is-open {
+        display: block;
         position: fixed;
         inset: 0;
     }
@@ -121,8 +335,7 @@
     }
 
     .projects-ag-grid,
-    .clients-ag-grid,
-    .transactions-ag-grid {
+    .clients-ag-grid {
         min-width: 0;
     }
 

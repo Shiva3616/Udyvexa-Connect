@@ -72,6 +72,11 @@ body.navbar-compact {
     border-radius: 0;
     background: transparent;
     box-shadow: none;
+    transform: scale(1);
+    transform-origin: center;
+    transition:
+        transform 650ms cubic-bezier(0.22, 1, 0.36, 1),
+        filter 650ms cubic-bezier(0.22, 1, 0.36, 1);
 }
 
 .brand-text {
@@ -97,7 +102,18 @@ body.navbar-compact {
     overflow: hidden;
     transform: translateX(-6px);
     white-space: nowrap;
-    transition: width 0.3s ease, padding 0.25s ease, opacity 0.2s ease, transform 0.25s ease, border-color 0.25s ease, box-shadow 0.25s ease;
+    transition:
+        width 650ms cubic-bezier(0.22, 1, 0.36, 1),
+        padding 650ms cubic-bezier(0.22, 1, 0.36, 1),
+        opacity 650ms cubic-bezier(0.22, 1, 0.36, 1),
+        transform 650ms cubic-bezier(0.22, 1, 0.36, 1),
+        border-color 650ms cubic-bezier(0.22, 1, 0.36, 1),
+        box-shadow 650ms cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+body.interface-expanded .brand-logo {
+    transform: scale(1.08) rotate(-4deg);
+    filter: drop-shadow(0 5px 10px rgba(57, 143, 232, 0.24));
 }
 
 .brand-text h2 {
@@ -111,7 +127,7 @@ body.navbar-compact {
     letter-spacing: 1px;
     line-height: 1;
     text-shadow: 0 1px 0 rgba(255, 255, 255, 0.9), 0 0 8px rgba(57, 143, 232, 0.12);
-    transition: text-shadow 0.25s ease;
+    transition: text-shadow 650ms cubic-bezier(0.22, 1, 0.36, 1);
 }
 
 .navbar-brand:hover .brand-text h2 {
@@ -7412,10 +7428,28 @@ body.dashboard-view-active .client-portal-page .showcase-slide-img {
 .transaction-table-wrapper {
     width: 100%;
     min-width: 0;
-    overflow: hidden;
+    overflow-x: auto;
+    overflow-y: hidden;
+    scrollbar-width: thin;
+    scrollbar-color: #AAB8CA #EEF2F7;
+    -webkit-overflow-scrolling: touch;
     border: 1px solid var(--border);
     border-radius: 9px;
     background: white;
+}
+
+.transaction-table-wrapper::-webkit-scrollbar {
+    height: 8px;
+}
+
+.transaction-table-wrapper::-webkit-scrollbar-track {
+    background: #EEF2F7;
+    border-radius: 999px;
+}
+
+.transaction-table-wrapper::-webkit-scrollbar-thumb {
+    background: #AAB8CA;
+    border-radius: 999px;
 }
 
 .transactions-ag-grid {
@@ -7431,7 +7465,7 @@ body.dashboard-view-active .client-portal-page .showcase-slide-img {
     --ag-odd-row-background-color: #F8FAFC;
     --ag-grid-size: 5px;
     width: 100%;
-    min-width: 0;
+    min-width: 64rem;
 }
 
 .transactions-ag-grid .ag-root-wrapper {

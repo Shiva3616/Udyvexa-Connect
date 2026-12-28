@@ -83,7 +83,8 @@ export function AuthBackgroundEffects() {
         context.shadowBlur = 0;
       });
 
-      if (!reduceMotion) frameId = window.requestAnimationFrame(draw);
+      // Draw once so the particle canvas remains stable instead of repeatedly
+      // repainting a large full-screen composited layer.
     };
 
     const resize = () => {

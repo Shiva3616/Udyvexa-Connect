@@ -133,18 +133,25 @@ export default function AdminTransactionsPage() {
           description="Transactions will appear when a project has a budget."
         />
       ) : (
-        <div className="transaction-table-wrapper transactions-ag-grid" role="region" aria-label="Transactions table">
-          <AgGridReact
-            theme={themeQuartz}
-            rowData={transactions}
-            columnDefs={columnDefs}
-            defaultColDef={DEFAULT_COL_DEF}
-            getRowId={({ data }) => data.id}
-            rowHeight={38}
-            headerHeight={38}
-            domLayout="autoHeight"
-            suppressRowVirtualisation
-          />
+        <div
+          className="transaction-table-wrapper"
+          role="region"
+          aria-label="Transactions table"
+          tabIndex={0}
+        >
+          <div className="transactions-ag-grid">
+            <AgGridReact
+              theme={themeQuartz}
+              rowData={transactions}
+              columnDefs={columnDefs}
+              defaultColDef={DEFAULT_COL_DEF}
+              getRowId={({ data }) => data.id}
+              rowHeight={38}
+              headerHeight={38}
+              domLayout="autoHeight"
+              suppressRowVirtualisation
+            />
+          </div>
         </div>
       )}
 

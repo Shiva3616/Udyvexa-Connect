@@ -10,21 +10,23 @@ const lockupVariants = {
     y: 0,
     scale: 1,
     transition: {
-      duration: 0.95,
-      delay: 0.05,
+      duration: 1.2,
+      delay: 0.12,
       ease: [0.16, 1, 0.3, 1],
       when: "beforeChildren",
-      delayChildren: 0.12,
-      staggerChildren: 0.28,
+      delayChildren: 0.18,
+      staggerChildren: 0.12,
     },
   },
 };
 
 const emblemVariants = {
-  hidden: { scale: 0.94 },
+  hidden: { opacity: 0, scale: 0.94, y: 8 },
   visible: {
+    opacity: 1,
     scale: 1,
-    transition: { duration: 1.05, ease: [0.16, 1, 0.3, 1] },
+    y: 0,
+    transition: { duration: 1.8, ease: [0.16, 1, 0.3, 1] },
   },
 };
 
@@ -32,17 +34,18 @@ const emblemImageVariants = {
   hidden: { opacity: 0 },
   visible: {
     opacity: 1,
-    transition: { duration: 0.8, delay: 0.45, ease: [0.16, 1, 0.3, 1] },
+    transition: { duration: 1.8, delay: 0.2, ease: [0.16, 1, 0.3, 1] },
   },
 };
 
 const wordmarkVariants = {
-  hidden: { clipPath: "inset(0 100% 0 0)", x: -12, scaleX: 0.97 },
+  hidden: { clipPath: "inset(0 100% 0 0)", opacity: 0, x: -12, scaleX: 0.97 },
   visible: {
     clipPath: "inset(0 0 0 0)",
+    opacity: 1,
     x: 0,
     scaleX: 1,
-    transition: { duration: 1.05, ease: [0.16, 1, 0.3, 1] },
+    transition: { duration: 1.8, delay: 0.2, ease: [0.16, 1, 0.3, 1] },
   },
 };
 
@@ -56,17 +59,17 @@ const wordmarkStackVariants = {
 const letterGroupVariants = {
   hidden: {},
   visible: {
-    transition: { delayChildren: 0.08, staggerChildren: 0.035 },
+    transition: { delayChildren: 0.28, staggerChildren: 0.08 },
   },
 };
 
 const letterVariants = {
-  hidden: { opacity: 0, x: -8, scaleX: 0.78 },
+  hidden: { opacity: 0, y: 10, scaleX: 0.78 },
   visible: {
     opacity: 1,
-    x: 0,
+    y: 0,
     scaleX: 1,
-    transition: { duration: 0.48, ease: [0.16, 1, 0.3, 1] },
+    transition: { duration: 0.7, ease: [0.16, 1, 0.3, 1] },
   },
 };
 
@@ -75,7 +78,7 @@ const subtitleVariants = {
   visible: {
     opacity: 1,
     y: 0,
-    transition: { duration: 0.65, ease: [0.16, 1, 0.3, 1] },
+    transition: { duration: 1, delay: 0.7, ease: [0.16, 1, 0.3, 1] },
   },
 };
 
@@ -187,13 +190,13 @@ export function BrandingPanel() {
                             animate={{ pathLength: 1, opacity: 0 }}
                             transition={{
                               pathLength: {
-                                duration: 2.5,
-                                delay: 1.1 + index * 0.15,
+                                duration: 1.8,
+                                delay: 0.25 + index * 0.08,
                                 ease: "linear",
                               },
                               opacity: {
-                                duration: 0.4,
-                                delay: 3.2 + index * 0.15,
+                                duration: 0.6,
+                                delay: 2.05 + index * 0.08,
                               },
                             }}
                           />

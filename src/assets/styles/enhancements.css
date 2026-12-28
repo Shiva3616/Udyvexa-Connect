@@ -95,28 +95,6 @@
     backdrop-filter: blur(2px);
 }
 
-@media (max-width: 768px) {
-    .mobile-menu-toggle {
-        display: inline-flex;
-    }
-
-    .sidebar-backdrop.is-open {
-        display: block;
-    }
-
-    .sidebar.is-mobile-open {
-        transform: translateX(0) !important;
-        width: 240px !important;
-        z-index: 105 !important;
-    }
-
-    .sidebar.is-mobile-open .menu-label {
-        opacity: 1 !important;
-        width: auto !important;
-        display: inline-block !important;
-    }
-}
-
 /* --- Role pill inside navbar avatar dropdown --- */
 .admin-dropdown-meta {
     padding: 8px 12px 6px;

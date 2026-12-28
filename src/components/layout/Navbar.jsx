@@ -8,6 +8,7 @@ export function Navbar({
   pageTitle,
   onToggleMobileMenu,
   onOpenSettings,
+  onBrandClick,
   onBrandEnter,
   onBrandLeave,
   brandRef,
@@ -47,7 +48,10 @@ export function Navbar({
         tabIndex={0}
         onMouseEnter={onBrandEnter}
         onMouseLeave={onBrandLeave}
-        onClick={() => navigate('/dashboard')}
+        onClick={() => {
+          onBrandClick?.();
+          navigate('/dashboard');
+        }}
         onKeyDown={(e) => {
           if (e.key === 'Enter' || e.key === ' ') navigate('/dashboard');
         }}

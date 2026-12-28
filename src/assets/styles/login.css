@@ -66,9 +66,10 @@
         radial-gradient(ellipse at 85% 80%, rgba(157, 65, 255, 0.28), transparent 42%),
         linear-gradient(135deg, #02091d, #09204c 55%, #10103c);
 
-    background-size: 180% 180%;
-    animation: leftBackgroundMove 12s ease-in-out infinite alternate,
-               leftPanelEntry 1s cubic-bezier(.16, 1, .3, 1) both;
+    background-size: cover;
+    animation: leftPanelEntry 1s cubic-bezier(.16, 1, .3, 1) both;
+    transform: translateZ(0);
+    isolation: isolate;
 }
 
 @keyframes leftBackgroundMove {
@@ -702,9 +703,10 @@
         radial-gradient(ellipse at 85% 15%, rgba(40,120,255,.2), transparent 35%),
         linear-gradient(145deg,#030b23,#0a1b42 55%,#11103d);
 
-    background-size: 160% 160%;
-    animation: rightBackgroundMove 14s ease-in-out infinite alternate,
-               rightPanelEntry 1s ease both;
+    background-size: cover;
+    animation: rightPanelEntry 1s ease both;
+    transform: translateZ(0);
+    isolation: isolate;
 }
 
 @keyframes rightBackgroundMove {
@@ -852,12 +854,18 @@
         0 0 35px rgba(39,217,245,.12),
         0 0 45px rgba(129,76,255,.10);
 
-    backdrop-filter: blur(22px);
+    backdrop-filter: none;
+    -webkit-backface-visibility: hidden;
+    backface-visibility: hidden;
+    transform: translateZ(0);
 
     animation: cardAppear .8s ease both,
                signInFloat 6s ease-in-out .8s infinite;
 
-    transition: box-shadow .4s ease;
+    transition:
+        box-shadow .4s ease,
+        border-color .4s ease,
+        transform .4s cubic-bezier(.16, 1, .3, 1);
 }
 
 /* ANIMATED CARD BORDER */
@@ -879,8 +887,8 @@
         #21d9f5
     );
 
-    background-size: 300% 300%;
-    animation: signInBorder 5s linear infinite;
+    background-size: 100% 100%;
+    animation: none;
 
     -webkit-mask:
         linear-gradient(#fff 0 0) content-box,
@@ -916,6 +924,7 @@
 }
 
 .auth-page .auth-card:hover {
+    transform: translateY(-3px);
     box-shadow:
         0 35px 90px rgba(0,0,0,.4),
         0 0 45px rgba(39,217,245,.2),
@@ -1218,7 +1227,7 @@
         #087fe9
     );
 
-    background-size: 300% 100%;
+    background-size: 100% 100%;
 
     box-shadow:
         0 10px 25px rgba(40,100,255,.3),
@@ -1228,8 +1237,6 @@
     font-weight: 700;
     cursor: pointer;
     overflow: hidden;
-
-    animation: buttonGradientMove 5s linear infinite;
 
     transition:
         transform .35s ease,
@@ -2735,34 +2742,212 @@
         animation: none !important;
         transition: none !important;
     }
+
+    .auth-page .auth-card,
+    .auth-page .auth-card *,
+    .auth-page .brand-lockup-enter *,
+    .auth-page .form-panel,
+    .auth-page .visual-panel {
+        animation: none !important;
+        transition: none !important;
+    }
 }
 
-/* Keep the login screen stable in Chromium while its layered gradients and
-   translucent panels are composited. These effects can flash white during
-   repeated full viewport repaints. */
-.auth-page *,
-.auth-page *::before,
-.auth-page *::after {
-    animation: none !important;
+/* Slow, staged authentication content reveal */
+@keyframes authLogoReveal {
+    from {
+        opacity: 0;
+        transform: translateY(12px) scale(.82) rotate(-8deg);
+    }
+    to {
+        opacity: 1;
+        transform: translateY(0) scale(1) rotate(0);
+    }
 }
 
-.auth-page .brand-ambient-enter,
-.auth-page .brand-lockup-enter {
-    opacity: 1;
-    transform: none;
+@keyframes authContentReveal {
+    from {
+        opacity: 0;
+        transform: translateY(16px);
+    }
+    to {
+        opacity: 1;
+        transform: translateY(0);
+    }
 }
 
-.auth-page .brand-emblem-reveal,
-.auth-page .brand-wordmark-reveal {
-    clip-path: inset(0);
-    transform: none;
+.auth-page .auth-logo {
+    animation: authLogoReveal 1.1s cubic-bezier(0.16, 1, 0.3, 1) .32s both;
+}
+
+.auth-page .auth-mode-switch,
+.auth-page .auth-heading,
+.auth-page .security-note {
+    animation: authContentReveal .85s cubic-bezier(0.16, 1, 0.3, 1) both;
+}
+
+.auth-page .auth-mode-switch {
+    animation-delay: .48s;
+}
+
+.auth-page .auth-heading {
+    animation-delay: .62s;
+}
+
+.auth-page #loginForm .form-group,
+.auth-page #loginForm .form-options,
+.auth-page #loginForm .login-button,
+.auth-page #loginForm .secondary-auth-button,
+.auth-page #registerForm .register-fields,
+.auth-page #registerForm .login-button,
+.auth-page #registerForm .secondary-auth-button {
+    animation: authContentReveal .75s cubic-bezier(0.16, 1, 0.3, 1) both;
+}
+
+.auth-page #loginForm .form-group {
+    animation-delay: .76s;
+}
+
+.auth-page #loginForm .form-group + .form-group,
+.auth-page #loginForm .form-options {
+    animation-delay: .88s;
+}
+
+.auth-page #loginForm .login-button {
+    animation-delay: 1s;
+}
+
+.auth-page #loginForm .secondary-auth-button,
+.auth-page #registerForm .register-fields {
+    animation-delay: 1.12s;
+}
+
+.auth-page #registerForm .login-button {
+    animation-delay: 1.24s;
+}
+
+.auth-page #registerForm .secondary-auth-button {
+    animation-delay: 1.36s;
+}
+
+.auth-page .security-note {
+    animation-delay: 1.38s;
+}
+
+/* Additional staged authentication motion */
+.auth-page .heading-underline,
+.auth-page .auth-heading h2 span,
+.auth-page .form-group,
+.auth-page .form-options,
+.auth-page .security-note,
+.auth-page .auth-mode-switch {
+    transform: translateZ(0);
+}
+
+.auth-page .auth-logo,
+.auth-page .brand-lockup-enter,
+.auth-page .auth-card,
+.auth-page .login-button,
+.auth-page .secondary-auth-button,
+.auth-page .input-wrapper {
+    will-change: transform, opacity;
+}
+
+.auth-page .auth-logo {
+    transition:
+        transform .45s cubic-bezier(.16, 1, .3, 1),
+        box-shadow .45s ease,
+        border-color .45s ease;
+}
+
+.auth-page .auth-logo:hover {
+    transform: translateY(-4px) scale(1.04);
+}
+
+.auth-page .input-wrapper {
+    transition:
+        border-color .25s ease,
+        box-shadow .25s ease,
+        transform .25s cubic-bezier(.16, 1, .3, 1);
+}
+
+.auth-page .input-wrapper:focus-within {
+    transform: translateY(-1px);
+}
+
+.auth-page .ambient-one {
+    animation: ambientOneMove 8s ease-in-out infinite alternate;
+}
+
+.auth-page .ambient-two {
+    animation: ambientTwoMove 10s ease-in-out infinite alternate;
+}
+
+.auth-page .ambient-three {
+    animation: ambientThreeMove 7s ease-in-out infinite alternate;
+}
+
+.auth-page .brand-ambient-breathe {
+    animation: brandAmbientBreathe 8s ease-in-out 1.8s infinite alternate;
+}
+
+.auth-page .brand-lockup-float {
+    animation: brandLockupFloat 7s ease-in-out 2s infinite;
 }
 
 .auth-page .brand-lockup-sweep::after {
-    display: none;
+    animation: brandLockupSweep 1.7s cubic-bezier(.16, 1, .3, 1) 2.5s both;
 }
 
-.auth-page .brand-emblem-trace {
-    display: block;
+.auth-page .form-decoration {
+    animation: glassDecorationFloat 7s ease-in-out infinite;
+}
+
+.auth-page .decoration-two {
+    animation-delay: 2s;
+}
+
+.auth-page .form-panel::after {
+    animation: rightCircleAnimation 10s ease-in-out infinite alternate;
+}
+
+.auth-page .heading-underline {
+    animation: headingUnderlinePulse 3.5s ease-in-out infinite;
+}
+
+@keyframes headingUnderlinePulse {
+    0%, 100% {
+        transform: scaleX(.72);
+        opacity: .65;
+    }
+    50% {
+        transform: scaleX(1);
+        opacity: 1;
+    }
+}
+
+/* Blink-safe final overrides:
+   Keep logo, panel, card, and element motion; eliminate repeated full-panel,
+   gradient-position, blur, and grid repaint animations. */
+.auth-page .form-panel::before,
+.auth-page .auth-background-grid,
+.auth-page .auth-background-effects *,
+.auth-page .auth-background-effects::before,
+.auth-page .auth-background-effects::after {
+    animation: none !important;
+}
+
+.auth-page .form-panel::before {
+    background-position: 0 0;
+}
+
+.auth-page .auth-card,
+.auth-page .auth-card *,
+.auth-page .login-button,
+.auth-page .login-button *,
+.auth-page .form-panel,
+.auth-page .visual-panel {
+    -webkit-backface-visibility: hidden;
+    backface-visibility: hidden;
 }
 

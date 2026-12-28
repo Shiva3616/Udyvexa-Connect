@@ -47,6 +47,15 @@ export function DashboardLayout() {
     }, 200);
   }, []);
 
+  const collapseNavigationFromBrand = useCallback(() => {
+    if (collapseTimerRef.current) {
+      window.clearTimeout(collapseTimerRef.current);
+      collapseTimerRef.current = null;
+    }
+    document.body.classList.remove('interface-expanded');
+    setMobileMenuOpen(false);
+  }, []);
+
   useEffect(() => {
     return () => {
       if (collapseTimerRef.current) {
@@ -133,6 +142,7 @@ export function DashboardLayout() {
       <Navbar
         pageTitle={pageTitle}
         brandRef={brandRef}
+        onBrandClick={collapseNavigationFromBrand}
         onBrandEnter={expandInterface}
         onBrandLeave={scheduleCollapse}
         onToggleMobileMenu={() => setMobileMenuOpen((prev) => !prev)}
