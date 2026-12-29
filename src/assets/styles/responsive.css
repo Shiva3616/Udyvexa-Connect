@@ -112,6 +112,16 @@
         grid-template-columns: minmax(0, 1fr);
     }
 
+    body.dashboard-view-active .dashboard-metrics {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+        width: 100%;
+    }
+
+    body.dashboard-view-active .dashboard-metrics .metric-card {
+        min-width: 0;
+        width: 100%;
+    }
+
     body.projects-view-active #projects .project-bottom-grid,
     body.clients-view-active #clients .client-bottom-grid {
         flex: none;
@@ -150,6 +160,27 @@
         height: auto;
         min-height: auto;
         justify-content: flex-start;
+    }
+
+    body.projects-view-active #projects .section-heading {
+        align-items: flex-start;
+        flex-wrap: wrap;
+        height: auto;
+        gap: 12px;
+    }
+
+    body.projects-view-active #projects .project-heading-actions,
+    body.projects-view-active #projects .search-filter-bar {
+        width: 100%;
+    }
+
+    body.projects-view-active #projects .search-filter-bar {
+        flex-wrap: wrap;
+    }
+
+    body.projects-view-active #projects .assign-project-form .assign-top-row,
+    body.projects-view-active #projects .assign-project-form .assign-date-row {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
     }
 
     body.client-contacts-view-active .main-content > #clientContacts {
@@ -210,6 +241,151 @@
 
     .roles-cards-grid {
         grid-template-columns: repeat(2, minmax(0, 1fr));
+    }
+}
+
+@media (max-width: 650px) {
+    body.dashboard-view-active .dashboard-metrics {
+        grid-template-columns: minmax(0, 1fr);
+    }
+
+    body.projects-view-active #projects .project-heading-actions,
+    body.projects-view-active #projects .search-filter-bar,
+    body.projects-view-active #projects .assign-project-form .assign-top-row,
+    body.projects-view-active #projects .assign-project-form .assign-date-row {
+        width: 100%;
+        grid-template-columns: minmax(0, 1fr);
+    }
+}
+
+/* Short or zoomed views must remain scrollable instead of clipping content
+   inside fixed-height desktop panels. */
+@media (max-width: 1400px), (max-height: 900px) {
+    body.dashboard-view-active {
+        height: auto;
+        min-height: 100vh;
+        min-height: 100dvh;
+        overflow-x: hidden;
+        overflow-y: auto;
+    }
+
+    body.dashboard-view-active .main-content {
+        height: auto;
+        min-height: calc(100vh - var(--navbar-height));
+        min-height: calc(100dvh - var(--navbar-height));
+        overflow: visible;
+    }
+
+    body.dashboard-view-active #dashboard.active-page {
+        flex: none;
+        min-height: 0;
+        overflow: visible;
+    }
+
+    body.dashboard-view-active #dashboard .project-showcase-banner {
+        flex: none;
+        height: clamp(205px, 25vh, 265px);
+        min-height: 205px;
+        max-height: none;
+    }
+
+    body.dashboard-view-active #dashboard .dashboard-metrics {
+        flex: none;
+    }
+
+    body.dashboard-view-active #dashboard .dashboard-analytics-grid {
+        flex: none;
+        min-height: 310px;
+    }
+
+    body.dashboard-view-active .main-footer {
+        flex: none;
+    }
+
+    body.projects-view-active {
+        height: auto;
+        min-height: 100vh;
+        min-height: 100dvh;
+        overflow-x: hidden;
+        overflow-y: auto;
+    }
+
+    body.projects-view-active .main-content,
+    body.projects-view-active #projects.active-page {
+        height: auto;
+        min-height: 0;
+        overflow: visible;
+    }
+
+    body.projects-view-active #projects .project-bottom-grid {
+        flex: none;
+        height: auto;
+        min-height: 0;
+    }
+
+    body.projects-view-active #projects .client-panel,
+    body.projects-view-active #projects #projectOverviewBody,
+    body.projects-view-active #projects .project-overview-details,
+    body.projects-view-active #projects .assign-project-form {
+        height: auto;
+        min-height: 0;
+        flex: none;
+        overflow: visible;
+    }
+
+    body.projects-view-active #projects .assign-project-panel {
+        height: auto;
+        min-height: 360px;
+        overflow: visible;
+    }
+
+    body.projects-view-active #projects .project-overview-details {
+        justify-content: flex-start;
+    }
+
+    body.projects-view-active #projects .assign-form-actions {
+        position: relative;
+        z-index: 3;
+        min-height: 44px;
+        margin-top: 10px;
+        padding: 8px 0 0;
+        flex: 0 0 auto;
+        overflow: visible;
+        flex-wrap: wrap;
+    }
+
+    body.projects-view-active #projects .assign-form-actions button {
+        min-height: 36px;
+        height: 36px;
+        flex: 0 0 auto;
+        visibility: visible;
+        opacity: 1;
+    }
+
+    body.projects-view-active #projects .assign-form-actions .cancel-btn,
+    body.projects-view-active #projects .assign-form-actions .edit-assign-btn,
+    body.projects-view-active #projects .assign-form-actions .primary-btn {
+        display: inline-flex;
+    }
+
+    body.projects-view-active #projects .main-footer {
+        position: static;
+    }
+
+    body.dashboard-view-active .dashboard-header {
+        align-items: flex-start;
+        flex-direction: column;
+        height: auto;
+        gap: 12px;
+    }
+
+    body.dashboard-view-active .dashboard-header > :first-child,
+    body.dashboard-view-active .dashboard-date-filter {
+        width: 100%;
+    }
+
+    body.dashboard-view-active .dashboard-date-filter {
+        max-width: 100%;
     }
 }
 
