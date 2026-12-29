@@ -310,6 +310,57 @@
         overflow-y: auto;
     }
 
+    body.clients-view-active {
+        height: auto;
+        min-height: 100vh;
+        min-height: 100dvh;
+        overflow-x: hidden;
+        overflow-y: auto;
+    }
+
+    body.clients-view-active .main-content,
+    body.clients-view-active #clients.active-page {
+        height: auto;
+        min-height: 0;
+        overflow: visible;
+    }
+
+    body.clients-view-active #clients.active-page {
+        flex: none;
+    }
+
+    body.clients-view-active #clients .clients-table-wrapper {
+        max-height: none;
+        overflow-x: auto;
+        overflow-y: visible;
+    }
+
+    body.clients-view-active #clients .client-bottom-grid {
+        flex: none;
+        height: auto;
+        min-height: 0;
+    }
+
+    body.clients-view-active #clients .client-panel,
+    body.clients-view-active #clients #clientProjectsBody,
+    body.clients-view-active #clients .client-project-details {
+        height: auto;
+        min-height: 0;
+        flex: none;
+        overflow: visible;
+    }
+
+    body.clients-view-active #clients #chatMessages {
+        flex: none;
+        min-height: 12rem;
+        max-height: min(45dvh, 24rem);
+        overflow-y: auto;
+    }
+
+    body.clients-view-active .main-footer {
+        position: static;
+    }
+
     body.projects-view-active .main-content,
     body.projects-view-active #projects.active-page {
         height: auto;
@@ -690,5 +741,24 @@
 
     .completed-card {
         padding: 24px 16px;
+    }
+}
+
+@media (max-width: 1400px), (max-height: 900px) {
+    body.dashboard-view-active .dashboard-date-filter {
+        width: auto;
+        max-width: 100%;
+        align-self: flex-end;
+    }
+
+    body.dashboard-view-active .dashboard-date {
+        width: auto;
+    }
+}
+
+@media (max-width: 600px) {
+    body.dashboard-view-active .dashboard-calendar-popover {
+        right: 0;
+        left: auto;
     }
 }
